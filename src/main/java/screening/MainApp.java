@@ -1,6 +1,8 @@
 package screening;
 
 import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
 
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -30,7 +32,10 @@ public class MainApp extends Application {
         // Connect the MVC components (Figure A1): the View is the FXML controller,
         // the Controller links the View to the Model.
         ApplicationView view = loader.getController();
-        TrainingDataset trainingDataset = new TrainingDataset(new DatasetSchema(), MODEL_FILE);
+        // The schema's 19 prediction features are filled in a later stage; an empty schema for now.
+        DatasetSchema schema = new DatasetSchema(List.of(), Map.of(), Map.of(), Map.of(), Map.of(),
+                "Patient_ID", "Cancer", Map.of());
+        TrainingDataset trainingDataset = new TrainingDataset(schema, MODEL_FILE);
         ApplicationController controller = new ApplicationController(view, trainingDataset);
         view.setController(controller);
 
