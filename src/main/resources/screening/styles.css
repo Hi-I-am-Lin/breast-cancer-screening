@@ -1,1 +1,34 @@
 /* Styles for the screening application */
+
+.main-pane {
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6f9;
+}
+
+.panel {
+    -fx-padding: 10;
+    -fx-background-color: #f4f6f9;
+}
+
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f3a5f;
+}
+
+.hint {
+    -fx-text-fill: #5b6573;
+    -fx-font-size: 12px;
+}
+
+.message-bar {
+    -fx-padding: 8 12 8 12;
+    -fx-background-color: #e6eef8;
+    -fx-border-color: #c3d3e8;
+    -fx-border-width: 0 0 1 0;
+    -fx-text-fill: #1f3a5f;
+}
+
+.form-scroll {
+    -fx-background-color: transparent;
+}

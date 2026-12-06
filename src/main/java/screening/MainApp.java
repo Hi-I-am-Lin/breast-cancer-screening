@@ -1,6 +1,9 @@
 package screening;
 
+import java.nio.file.Path;
+
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -12,14 +15,24 @@ import javafx.stage.Stage;
 public class MainApp extends Application {
 
     private static final String TITLE = "Breast Cancer Screening";
-    private static final double WIDTH = 900;
-    private static final double HEIGHT = 600;
+    private static final double WIDTH = 1200;
+    private static final double HEIGHT = 750;
+
+    /** The saved random forest model, in the folder the program is started from. */
+    private static final Path MODEL_FILE = Path.of("model.dat");
 
     @Override
     public void start(Stage stage) throws Exception {
         // Load the window content from main-view.fxml (src/main/resources/screening/)
         FXMLLoader loader = new FXMLLoader(MainApp.class.getResource("main-view.fxml"));
         Parent root = loader.load();
+
+        // Connect the MVC components (Figure A1): the View is the FXML controller,
+        // the Controller links the View to the Model.
+        ApplicationView view = loader.getController();
+        TrainingDataset trainingDataset = new TrainingDataset(new DatasetSchema(), MODEL_FILE);
+        ApplicationController controller = new ApplicationController(view, trainingDataset);
+        view.setController(controller);
 
         Scene scene = new Scene(root, WIDTH, HEIGHT);
 
@@ -28,6 +41,9 @@ public class MainApp extends Application {
         stage.setMinHeight(400);
         stage.setScene(scene);
         stage.show();
+
+        // Offer the start-up choice once the main window is visible (SR-F1-L step 1).
+        Platform.runLater(controller::start);
     }
 
     public static void main(String[] args) {

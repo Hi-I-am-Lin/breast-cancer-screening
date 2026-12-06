@@ -1,10 +1,251 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToolBar?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
 
+<!--
+  Main window of the application (View component).
+  Each input in the patient record form has an id equal to the dataset column name,
+  so ApplicationView can read the form without a separate list of feature names.
+-->
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="screening.ApplicationController"
-            stylesheets="@styles.css">
+            fx:controller="screening.ApplicationView"
+            stylesheets="@styles.css"
+            styleClass="main-pane">
 
+    <!-- ===== Top: toolbar and message bar ===== -->
+    <top>
+        <VBox>
+            <ToolBar>
+                <Button fx:id="trainButton" text="Train new model…" onAction="#handleTrainNewModel"/>
+                <Separator orientation="VERTICAL"/>
+                <Button fx:id="uploadPatientFileButton" text="Upload patient file…"
+                        onAction="#handleUploadPatientFile"/>
+            </ToolBar>
+            <Label fx:id="messageLabel" styleClass="message-bar" maxWidth="Infinity" wrapText="true"
+                   text="Welcome. Train a new model or continue with the previous model to begin."/>
+        </VBox>
+    </top>
+
+    <!-- ===== Left: new patient record form ===== -->
+    <left>
+        <VBox styleClass="panel" spacing="8" prefWidth="390">
+            <Label styleClass="section-title" text="New patient record"/>
+            <Label styleClass="hint" wrapText="true"
+                   text="Leave a value blank or &quot;(not provided)&quot; if it is unknown."/>
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="form-scroll">
+                <GridPane fx:id="recordForm" hgap="8" vgap="6">
+                    <padding><Insets top="4" right="8" bottom="4" left="4"/></padding>
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="165"/>
+                        <ColumnConstraints hgrow="ALWAYS" fillWidth="true" minWidth="150"/>
+                    </columnConstraints>
+
+                    <Label text="Patient_ID" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="patientIdField" promptText="optional"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Age" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField id="Age" promptText="years, e.g. 54"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Gender" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <ComboBox id="Gender" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                        <items><FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Female"/><String fx:value="Male"/>
+                        </FXCollections></items>
+                    </ComboBox>
+
+                    <Label text="BMI" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField id="BMI" promptText="kg/m², e.g. 27.2"
+                               GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Family_History" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <ComboBox id="Family_History" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1">
+                        <items><FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Yes"/><String fx:value="No"/>
+                        </FXCollections></items>
+                    </ComboBox>
+
+                    <Label text="Smoking" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <ComboBox id="Smoking" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1">
+                        <items><FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Yes"/><String fx:value="No"/>
+                        </FXCollections></items>
+                    </ComboBox>
+
+                    <Label text="Alcohol_Consumption" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                    <ComboBox id="Alcohol_Consumption" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1">
+                        <items><FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Yes"/><String fx:value="No"/>
+                        </FXCollections></items>
+                    </ComboBox>
+
+                    <Label text="Physical_Activity" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                    <ComboBox id="Physical_Activity" maxWidth="Infinity" GridPane.rowIndex="7" GridPane.columnIndex="1">
+                        <items><FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Low"/><String fx:value="Moderate"/><String fx:value="High"/>
+                        </FXCollections></items>
+                    </ComboBox>
+
+                    <Label text="Hormone_Therapy" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                    <ComboBox id="Hormone_Therapy" maxWidth="Infinity" GridPane.rowIndex="8" GridPane.columnIndex="1">
+                        <items><FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Yes"/><String fx:value="No"/>
+                        </FXCollections></items>
+                    </ComboBox>
+
+                    <Label text="Menopause_Status" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+                    <ComboBox id="Menopause_Status" maxWidth="Infinity" GridPane.rowIndex="9" GridPane.columnIndex="1">
+                        <items><FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Pre"/><String fx:value="Post"/>
+                        </FXCollections></items>
+                    </ComboBox>
+
+                    <Label text="Genetic_Mutation" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+                    <ComboBox id="Genetic_Mutation" maxWidth="Infinity" GridPane.rowIndex="10" GridPane.columnIndex="1">
+                        <items><FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Positive"/><String fx:value="Negative"/>
+                        </FXCollections></items>
+                    </ComboBox>
+
+                    <Label text="Tumor_Size_cm" GridPane.rowIndex="11" GridPane.columnIndex="0"/>
+                    <TextField id="Tumor_Size_cm" promptText="cm, e.g. 2.46"
+                               GridPane.rowIndex="11" GridPane.columnIndex="1"/>
+
+                    <Label text="Lymph_Node_Involvement" GridPane.rowIndex="12" GridPane.columnIndex="0"/>
+                    <ComboBox id="Lymph_Node_Involvement" maxWidth="Infinity" GridPane.rowIndex="12" GridPane.columnIndex="1">
+                        <items><FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Yes"/><String fx:value="No"/>
+                        </FXCollections></items>
+                    </ComboBox>
+
+                    <Label text="Mammogram_Result" GridPane.rowIndex="13" GridPane.columnIndex="0"/>
+                    <ComboBox id="Mammogram_Result" maxWidth="Infinity" GridPane.rowIndex="13" GridPane.columnIndex="1">
+                        <items><FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Normal"/><String fx:value="Suspicious"/><String fx:value="Abnormal"/>
+                        </FXCollections></items>
+                    </ComboBox>
+
+                    <Label text="Blood_Pressure" GridPane.rowIndex="14" GridPane.columnIndex="0"/>
+                    <TextField id="Blood_Pressure" promptText="systolic mmHg, e.g. 128"
+                               GridPane.rowIndex="14" GridPane.columnIndex="1"/>
+
+                    <Label text="Cholesterol" GridPane.rowIndex="15" GridPane.columnIndex="0"/>
+                    <TextField id="Cholesterol" promptText="mg/dL, e.g. 196"
+                               GridPane.rowIndex="15" GridPane.columnIndex="1"/>
+
+                    <Label text="Diabetes" GridPane.rowIndex="16" GridPane.columnIndex="0"/>
+                    <ComboBox id="Diabetes" maxWidth="Infinity" GridPane.rowIndex="16" GridPane.columnIndex="1">
+                        <items><FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Yes"/><String fx:value="No"/>
+                        </FXCollections></items>
+                    </ComboBox>
+
+                    <Label text="Exercise_Days_Per_Week" GridPane.rowIndex="17" GridPane.columnIndex="0"/>
+                    <TextField id="Exercise_Days_Per_Week" promptText="0–7"
+                               GridPane.rowIndex="17" GridPane.columnIndex="1"/>
+
+                    <Label text="Breastfeeding_History" GridPane.rowIndex="18" GridPane.columnIndex="0"/>
+                    <ComboBox id="Breastfeeding_History" maxWidth="Infinity" GridPane.rowIndex="18" GridPane.columnIndex="1">
+                        <items><FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Yes"/><String fx:value="No"/><String fx:value="Not Applicable"/>
+                        </FXCollections></items>
+                    </ComboBox>
+
+                    <Label text="Annual_Income_USD" GridPane.rowIndex="19" GridPane.columnIndex="0"/>
+                    <TextField id="Annual_Income_USD" promptText="USD, e.g. 65000"
+                               GridPane.rowIndex="19" GridPane.columnIndex="1"/>
+                </GridPane>
+            </ScrollPane>
+            <HBox spacing="8">
+                <Button fx:id="classifyButton" text="Classify" defaultButton="true" onAction="#handleClassify"/>
+                <Button text="Clear" onAction="#handleClearForm"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <!-- ===== Center: results, decision summary and similar cases ===== -->
+    <center>
+        <SplitPane orientation="VERTICAL" dividerPositions="0.42">
+            <VBox styleClass="panel" spacing="8">
+                <Label styleClass="section-title" text="Classification results"/>
+                <TableView fx:id="resultsTable" VBox.vgrow="ALWAYS">
+                    <placeholder><Label text="No records classified yet."/></placeholder>
+                    <columns>
+                        <TableColumn text="#" prefWidth="45"/>
+                        <TableColumn text="Patient ID" prefWidth="90"/>
+                        <TableColumn text="Result" prefWidth="290"/>
+                        <TableColumn text="Positive votes" prefWidth="100"/>
+                        <TableColumn text="Negative votes" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <TabPane tabClosingPolicy="UNAVAILABLE">
+                <Tab text="Decision summary">
+                    <VBox styleClass="panel" spacing="8">
+                        <HBox spacing="8">
+                            <Button fx:id="decisionSummaryButton" text="Decision summary"
+                                    onAction="#handleDecisionSummary"/>
+                        </HBox>
+                        <Label styleClass="hint" wrapText="true"
+                               text="Select a classified record above. The list shows the patient information the model checked most often, not the information that caused the result."/>
+                        <TableView fx:id="summaryTable" VBox.vgrow="ALWAYS">
+                            <placeholder><Label text="No decision summary to show."/></placeholder>
+                            <columns>
+                                <TableColumn text="Rank" prefWidth="50"/>
+                                <TableColumn text="Feature" prefWidth="190"/>
+                                <TableColumn text="Patient's value" prefWidth="220"/>
+                                <TableColumn text="Trees checking it (of 99)" prefWidth="170"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <Tab text="Similar cases">
+                    <VBox styleClass="panel" spacing="8">
+                        <Label wrapText="true"
+                               text="Comparison features (if none is selected, BMI is used):"/>
+                        <FlowPane fx:id="comparisonFeaturePane" hgap="12" vgap="4"/>
+                        <HBox spacing="8">
+                            <Button fx:id="similarCasesButton" text="Find similar cases"
+                                    onAction="#handleFindSimilarCases"/>
+                            <Label fx:id="featuresUsedLabel" styleClass="hint"/>
+                        </HBox>
+                        <TableView fx:id="similarCasesTable" VBox.vgrow="ALWAYS">
+                            <placeholder><Label text="No similar cases to show."/></placeholder>
+                            <columns>
+                                <TableColumn text="Rank" prefWidth="50"/>
+                                <TableColumn text="Patient ID" prefWidth="90"/>
+                                <TableColumn text="Comparison values" prefWidth="280"/>
+                                <TableColumn text="Known outcome" prefWidth="140"/>
+                                <TableColumn text="Difference score" prefWidth="120"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+            </TabPane>
+        </SplitPane>
+    </center>
 </BorderPane>
