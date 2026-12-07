@@ -26,6 +26,9 @@
     -fx-background-color: #e6eef8;
     -fx-border-color: #c3d3e8;
     -fx-border-width: 0 0 1 0;
+}
+
+.message-bar .label {
     -fx-text-fill: #1f3a5f;
 }
 

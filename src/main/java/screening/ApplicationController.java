@@ -6,8 +6,7 @@ import java.io.File;
  * Controller component: receives each request from the View, calls the Model,
  * and passes the result or an error message back to the View.
  *
- * Stage 1 implements the start-up choice. Loading and training are placeholders
- * that will be completed in later stages.
+ * Implemented so far: the start-up choice, loading the saved model, and training.
  */
 public class ApplicationController {
 
@@ -29,10 +28,16 @@ public class ApplicationController {
     }
 
     /**
-     * The user chose "Continue with previous model" (SR-F1-L step 3).
+     * The user chose "Continue with previous model" (SR-F1-L steps 3-5, Figure C3).
+     * Loading can take a moment, so the View calls this method off the user-interface thread.
      */
     public void loadSavedModel() {
-        view.displayMessage("Loading the previous model will be available in a later stage.");
+        try {
+            trainingDataset.loadSavedModel();
+            view.displayMessage("Previous model loaded.");
+        } catch (IllegalStateException e) {
+            view.displayMessage("The saved model could not be loaded. Please train a new model.");
+        }
     }
 
     /**
@@ -47,7 +52,9 @@ public class ApplicationController {
             double seconds = (System.nanoTime() - start) / 1e9;
             view.displayMessage(String.format("Completed. %s Training time: %.1f s.", summary, seconds));
         } catch (IllegalArgumentException e) {
-            view.displayMessage(e.getMessage());
+            view.displayMessage(e.getMessage()); // training stopped: invalid training data
+        } catch (IllegalStateException e) {
+            view.displayMessage(e.getMessage()); // trained, but the model could not be saved
         } catch (RuntimeException e) {
             view.displayMessage("Training stopped because of an unexpected error: " + e);
         }

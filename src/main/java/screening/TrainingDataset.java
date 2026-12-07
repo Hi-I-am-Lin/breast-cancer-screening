@@ -1,10 +1,16 @@
 package screening;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -17,7 +23,7 @@ import java.util.Random;
  * It validates and preprocesses the training data, and trains the random forest by passing it
  * one encoded bootstrap sample at a time (SR-F1-T, Figure C1).
  *
- * Implemented so far: training (SR-F1-T steps 1-6) and the start-up check for a saved model.
+ * Implemented so far: training and saving the model (SR-F1-T), and loading the saved model (SR-F1-L).
  */
 public class TrainingDataset {
 
@@ -25,6 +31,8 @@ public class TrainingDataset {
     private final int treeCount = 99;
     /** Invalid records listed in the error message when training stops (the rest are counted). */
     private static final int MAX_LISTED_ERRORS = 5;
+    /** Written first in the model file, to recognise a file saved by this program. */
+    private static final String MODEL_FILE_FORMAT = "BreastCancerScreeningModel/1";
 
     private final DatasetSchema schema;
     private final Path modelFile;
@@ -75,6 +83,14 @@ public class TrainingDataset {
         this.records = List.copyOf(validRecords);
         this.forest = newForest;
 
+        // SR-F1-T step 7: save to the model file. If saving fails, the model stays available for this session.
+        try {
+            saveModel();
+        } catch (IOException | RuntimeException e) {
+            throw new IllegalStateException(String.format(
+                    "Training completed (%,d records used), but the model could not be saved.", validRecords.size()), e);
+        }
+
         int excluded = allRecords.size() - validRecords.size();
         String summary = String.format("%,d records used", validRecords.size());
         return excluded == 0
@@ -96,6 +112,39 @@ public class TrainingDataset {
      */
     public boolean hasSavedModel() {
         return Files.isRegularFile(modelFile);
+    }
+
+    /**
+     * Reads the trained forest, preprocessing settings and training records from the model file
+     * and makes them available without retraining; the forest keeps its original model
+     * identifier (SR-F1-L steps 3-5).
+     *
+     * @throws IllegalStateException if the file cannot be read, or its prediction features do not
+     *                               match the current dataset schema; no trained model is then kept
+     */
+    public void loadSavedModel() {
+        try (ObjectInputStream in = new ObjectInputStream(
+                new BufferedInputStream(Files.newInputStream(modelFile)))) {
+            if (!MODEL_FILE_FORMAT.equals(in.readObject())) {
+                throw new IllegalStateException("The file is not a saved screening model.");
+            }
+            DatasetSchema savedSchema = (DatasetSchema) in.readObject();
+            RandomForest savedForest = (RandomForest) in.readObject();
+            List<?> savedRecords = (List<?>) in.readObject();
+            if (!sameFeatures(savedSchema, schema)) {
+                throw new IllegalStateException("The saved model's prediction features do not match the current schema.");
+            }
+            List<PatientRecord> loadedRecords = new ArrayList<>(savedRecords.size());
+            for (Object record : savedRecords) {
+                loadedRecords.add((PatientRecord) record);
+            }
+            this.records = List.copyOf(loadedRecords);
+            this.forest = savedForest;
+        } catch (IOException | ClassNotFoundException | ClassCastException | IllegalStateException e) {
+            this.records = null;
+            this.forest = null;
+            throw new IllegalStateException("The saved model could not be loaded: " + e.getMessage(), e);
+        }
     }
 
     /**
@@ -248,6 +297,44 @@ public class TrainingDataset {
             replacements.put(feature, replacement);
         }
         return replacements;
+    }
+
+    /**
+     * Saves the schema, the trained forest (with its preprocessing settings and model identifier)
+     * and the validated training records to the model file, replacing any previously saved model
+     * (SR-F1-T step 7).
+     *
+     * The model is first written to a temporary file next to the model file, which then replaces
+     * the model file in one step. If writing fails part-way, the previously saved model is kept.
+     */
+    private void saveModel() throws IOException {
+        Path temporaryFile = modelFile.resolveSibling(modelFile.getFileName() + ".tmp");
+        try {
+            try (ObjectOutputStream out = new ObjectOutputStream(
+                    new BufferedOutputStream(Files.newOutputStream(temporaryFile)))) {
+                out.writeObject(MODEL_FILE_FORMAT);
+                out.writeObject(schema);
+                out.writeObject(forest);
+                out.writeObject(new ArrayList<>(records));
+            }
+            try {
+                Files.move(temporaryFile, modelFile, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            } catch (AtomicMoveNotSupportedException e) {
+                Files.move(temporaryFile, modelFile, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } finally {
+            Files.deleteIfExists(temporaryFile);
+        }
+    }
+
+    /**
+     * Two schemas have the same prediction features if the feature names and order, their types
+     * and their category encodings are the same, so that records are encoded identically.
+     */
+    private static boolean sameFeatures(DatasetSchema a, DatasetSchema b) {
+        return a.featureOrder.equals(b.featureOrder)
+                && a.featureTypes.equals(b.featureTypes)
+                && a.encodingRules.equals(b.encodingRules);
     }
 
     // ----- Helpers -----

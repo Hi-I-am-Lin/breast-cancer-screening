@@ -13,6 +13,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
@@ -23,7 +24,8 @@ import javafx.stage.Window;
  * View component: captures user input and displays messages and results.
  * The layout is defined in main-view.fxml; this class is its FXML controller.
  *
- * Implemented so far: the start-up choice, training from a chosen file, and the message bar.
+ * Implemented so far: the start-up choice, loading the saved model, training from a chosen file,
+ * and the message bar with a busy indicator.
  * The other buttons show a placeholder message until their stage is implemented.
  */
 public class ApplicationView {
@@ -37,6 +39,7 @@ public class ApplicationView {
     private ApplicationController controller;
 
     @FXML private Button trainButton;
+    @FXML private ProgressIndicator busyIndicator;
     @FXML private Label messageLabel;
     @FXML private GridPane recordForm;
     @FXML private TextField patientIdField;
@@ -95,26 +98,21 @@ public class ApplicationView {
         }
     }
 
+    /**
+     * Asks the Controller to load the saved model. Loading runs in the background; the Controller
+     * displays the outcome when it finishes.
+     */
     public void requestLoadSavedModel() {
-        controller.loadSavedModel();
+        runInBackground("Loading the previous model…", controller::loadSavedModel);
     }
 
     /**
-     * Submits a training file. Training runs on a background thread so that the window stays
-     * responsive; the Controller displays the outcome when it finishes.
+     * Submits a training file. Training runs in the background; the Controller displays the
+     * outcome when it finishes.
      */
     public void uploadTrainingData(File trainingFile) {
-        trainButton.setDisable(true);
-        displayMessage("Training with " + trainingFile.getName() + "…");
-        Thread training = new Thread(() -> {
-            try {
-                controller.uploadTrainingData(trainingFile);
-            } finally {
-                Platform.runLater(() -> trainButton.setDisable(false));
-            }
-        }, "training");
-        training.setDaemon(true);
-        training.start();
+        runInBackground("Training with " + trainingFile.getName() + "…",
+                () -> controller.uploadTrainingData(trainingFile));
     }
 
     /**
@@ -170,6 +168,28 @@ public class ApplicationView {
     }
 
     // ----- Helpers -----
+
+    /**
+     * Runs a long task on a background thread so the window stays responsive. While it runs, the
+     * message bar shows the task with a spinning indicator and "Train new model…" is disabled.
+     */
+    private void runInBackground(String taskMessage, Runnable task) {
+        trainButton.setDisable(true);
+        busyIndicator.setVisible(true);
+        displayMessage(taskMessage);
+        Thread worker = new Thread(() -> {
+            try {
+                task.run();
+            } finally {
+                Platform.runLater(() -> {
+                    busyIndicator.setVisible(false);
+                    trainButton.setDisable(false);
+                });
+            }
+        }, "background-task");
+        worker.setDaemon(true);
+        worker.start();
+    }
 
     /**
      * Lets the user choose a CSV training file, then submits it.

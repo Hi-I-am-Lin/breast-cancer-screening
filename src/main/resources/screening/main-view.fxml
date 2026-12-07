@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.SplitPane?>
@@ -42,8 +43,13 @@
                 <Button fx:id="uploadPatientFileButton" text="Upload patient file…"
                         onAction="#handleUploadPatientFile"/>
             </ToolBar>
-            <Label fx:id="messageLabel" styleClass="message-bar" maxWidth="Infinity" wrapText="true"
-                   text="Welcome. Train a new model or continue with the previous model to begin."/>
+            <!-- Message bar: shows the current task (with a spinning indicator while it runs) or its outcome -->
+            <HBox styleClass="message-bar" spacing="10" alignment="CENTER_LEFT">
+                <ProgressIndicator fx:id="busyIndicator" prefWidth="18" prefHeight="18"
+                                   visible="false" managed="${busyIndicator.visible}"/>
+                <Label fx:id="messageLabel" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS"
+                       text="Welcome. Train a new model or continue with the previous model to begin."/>
+            </HBox>
         </VBox>
     </top>
 
