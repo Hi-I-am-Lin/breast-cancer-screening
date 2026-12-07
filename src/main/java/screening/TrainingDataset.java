@@ -23,7 +23,8 @@ import java.util.Random;
  * It validates and preprocesses the training data, and trains the random forest by passing it
  * one encoded bootstrap sample at a time (SR-F1-T, Figure C1).
  *
- * Implemented so far: training and saving the model (SR-F1-T), and loading the saved model (SR-F1-L).
+ * Implemented so far: training and saving the model (SR-F1-T), loading the saved model (SR-F1-L),
+ * and reading files of patient records to classify (SR-F1-P).
  */
 public class TrainingDataset {
 
@@ -148,6 +149,18 @@ public class TrainingDataset {
     }
 
     /**
+     * Reads a file of patient records to classify (SR-F1-P step 6). The file needs every
+     * prediction feature column; an outcome column is not needed and is ignored if present.
+     * Records are returned in their original order; blank lines are skipped.
+     *
+     * @throws IllegalArgumentException if the file cannot be read or lacks required columns;
+     *                                  then no record is classified
+     */
+    public List<PatientRecord> readBatch(File batchFile) {
+        return readRecords(batchFile, false);
+    }
+
+    /**
      * Draws a bootstrap sample: rowCount row indices chosen at random with replacement
      * (SR-F1-T step 4).
      *
@@ -170,6 +183,8 @@ public class TrainingDataset {
      * Reads a CSV file with a header row. Every prediction feature column, and the outcome
      * column if outcomeRequired, must be present; other columns are kept but not used.
      * If the file has no identifier column, the row number is used as the record identifier.
+     * A training file (outcomeRequired) keeps every line, so row numbers in messages match the
+     * file; a patient file skips blank lines.
      *
      * @throws IllegalArgumentException if the file cannot be read or required columns are missing
      */
@@ -178,10 +193,10 @@ public class TrainingDataset {
         try {
             lines = Files.readAllLines(file.toPath(), StandardCharsets.UTF_8);
         } catch (IOException e) {
-            throw new IllegalArgumentException("Training stopped: the file " + file.getName() + " could not be read.");
+            throw new IllegalArgumentException(fileProblem("the file " + file.getName() + " could not be read", outcomeRequired));
         }
         if (lines.isEmpty() || lines.get(0).isBlank()) {
-            throw new IllegalArgumentException("Training stopped: the file " + file.getName() + " is empty.");
+            throw new IllegalArgumentException(fileProblem("the file " + file.getName() + " is empty", outcomeRequired));
         }
 
         List<String> header = parseCsvLine(lines.get(0).replace("﻿", ""));
@@ -198,13 +213,16 @@ public class TrainingDataset {
             missingColumns.add(schema.outcomeColumn);
         }
         if (!missingColumns.isEmpty()) {
-            throw new IllegalArgumentException("Training stopped: the file is missing required column(s): "
-                    + String.join(", ", missingColumns) + ".");
+            throw new IllegalArgumentException(fileProblem("the file is missing required column(s): "
+                    + String.join(", ", missingColumns), outcomeRequired));
         }
 
         boolean hasIdentifier = header.contains(schema.identifierColumn);
         List<PatientRecord> result = new ArrayList<>(lines.size() - 1);
         for (int lineIndex = 1; lineIndex < lines.size(); lineIndex++) {
+            if (!outcomeRequired && lines.get(lineIndex).isBlank()) {
+                continue;
+            }
             List<String> fields = parseCsvLine(lines.get(lineIndex));
             Map<String, String> values = new LinkedHashMap<>();
             for (int c = 0; c < header.size(); c++) {
@@ -213,10 +231,17 @@ public class TrainingDataset {
             String recordId = hasIdentifier && !values.get(schema.identifierColumn).isBlank()
                     ? values.get(schema.identifierColumn).trim()
                     : "Row " + rowNumber(lineIndex);
-            String outcome = header.contains(schema.outcomeColumn) ? values.get(schema.outcomeColumn) : null;
+            String outcome = outcomeRequired ? values.get(schema.outcomeColumn) : null;
             result.add(new PatientRecord(recordId, values, outcome));
         }
         return result;
+    }
+
+    /** Words a file problem for training ("Training stopped: ...") or for a patient file. */
+    private static String fileProblem(String problem, boolean training) {
+        return training
+                ? "Training stopped: " + problem + "."
+                : Character.toUpperCase(problem.charAt(0)) + problem.substring(1) + ". No records were classified.";
     }
 
     /**

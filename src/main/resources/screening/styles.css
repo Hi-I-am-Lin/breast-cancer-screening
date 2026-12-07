@@ -35,3 +35,19 @@
 .form-scroll {
     -fx-background-color: transparent;
 }
+
+/* Classification results: highlight "Further Medical Evaluation Recommended" and grey out errors */
+.result-positive .table-cell {
+    -fx-text-fill: #b54708;
+    -fx-font-weight: bold;
+}
+
+.result-error .table-cell {
+    -fx-text-fill: #6b7280;
+    -fx-font-style: italic;
+}
+
+.table-row-cell:selected.result-positive .table-cell,
+.table-row-cell:selected.result-error .table-cell {
+    -fx-text-fill: white;
+}

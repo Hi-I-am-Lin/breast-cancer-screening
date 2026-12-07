@@ -1,9 +1,14 @@
 package screening;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import javafx.application.Platform;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
@@ -14,7 +19,12 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.stage.FileChooser;
@@ -25,8 +35,9 @@ import javafx.stage.Window;
  * The layout is defined in main-view.fxml; this class is its FXML controller.
  *
  * Implemented so far: the start-up choice, loading the saved model, training from a chosen file,
- * and the message bar with a busy indicator.
- * The other buttons show a placeholder message until their stage is implemented.
+ * classifying an entered record or an uploaded file with the results table, and the message bar
+ * with a busy indicator. The decision summary and similar-case buttons show a placeholder message
+ * until their stage is implemented.
  */
 public class ApplicationView {
 
@@ -36,9 +47,22 @@ public class ApplicationView {
     private static final String CONTINUE_WITH_PREVIOUS_MODEL = "Continue with previous model";
     private static final String TRAIN_NEW_MODEL = "Train new model";
 
+    private static final String POSITIVE_STYLE = "result-positive";
+    private static final String ERROR_STYLE = "result-error";
+
     private ApplicationController controller;
+    /** The classification result the user selected for review, or null. */
+    private PredictionResult selectedResult;
 
     @FXML private Button trainButton;
+    @FXML private Button uploadPatientFileButton;
+    @FXML private Button classifyButton;
+    @FXML private TableView<PredictionResult> resultsTable;
+    @FXML private TableColumn<PredictionResult, String> rowNumberColumn;
+    @FXML private TableColumn<PredictionResult, String> patientIdColumn;
+    @FXML private TableColumn<PredictionResult, String> resultColumn;
+    @FXML private TableColumn<PredictionResult, String> positiveVotesColumn;
+    @FXML private TableColumn<PredictionResult, String> negativeVotesColumn;
     @FXML private ProgressIndicator busyIndicator;
     @FXML private Label messageLabel;
     @FXML private GridPane recordForm;
@@ -59,11 +83,72 @@ public class ApplicationView {
             }
         }
         // One check box per prediction feature, in the same order as the form.
+        for (Node node : featureInputs()) {
+            comparisonFeaturePane.getChildren().add(new CheckBox(node.getId()));
+        }
+        setUpResultsTable();
+    }
+
+    /**
+     * Shows each classification result in one row. "Further Medical Evaluation Recommended" rows
+     * are highlighted and error rows are greyed out. Selecting a row selects that result.
+     */
+    private void setUpResultsTable() {
+        rowNumberColumn.setCellFactory(column -> new TableCell<>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty ? null : String.valueOf(getIndex() + 1));
+            }
+        });
+        patientIdColumn.setCellValueFactory(cell -> {
+            String id = cell.getValue().getRecord().getRecordId();
+            return new SimpleStringProperty(id == null || id.isBlank() ? "—" : id);
+        });
+        resultColumn.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getMessage()));
+        resultColumn.setCellFactory(column -> new TableCell<>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty ? null : item);
+                setTooltip(empty || item == null ? null : new Tooltip(item));
+            }
+        });
+        positiveVotesColumn.setCellValueFactory(cell -> votes(cell.getValue(), OutcomeLabel.CANCER_POSITIVE));
+        negativeVotesColumn.setCellValueFactory(cell -> votes(cell.getValue(), OutcomeLabel.CANCER_NEGATIVE));
+
+        resultsTable.setRowFactory(table -> new TableRow<>() {
+            @Override
+            protected void updateItem(PredictionResult result, boolean empty) {
+                super.updateItem(result, empty);
+                getStyleClass().removeAll(POSITIVE_STYLE, ERROR_STYLE);
+                if (!empty && result != null) {
+                    if (!result.isValid()) {
+                        getStyleClass().add(ERROR_STYLE);
+                    } else if (result.getPredictedClass() == OutcomeLabel.CANCER_POSITIVE) {
+                        getStyleClass().add(POSITIVE_STYLE);
+                    }
+                }
+            }
+        });
+        resultsTable.getSelectionModel().selectedItemProperty()
+                .addListener((observable, previous, selected) -> selectResult(selected));
+    }
+
+    private static SimpleStringProperty votes(PredictionResult result, OutcomeLabel label) {
+        return new SimpleStringProperty(result.isValid() ? String.valueOf(result.getVoteCounts().get(label)) : "");
+    }
+
+    /** The inputs of the prediction features in the form, in form order (excludes Patient_ID). */
+    private List<Node> featureInputs() {
+        List<Node> inputs = new ArrayList<>();
         for (Node node : recordForm.getChildren()) {
-            if ((node instanceof TextField || node instanceof ComboBox<?>) && node.getId() != null) {
-                comparisonFeaturePane.getChildren().add(new CheckBox(node.getId()));
+            if ((node instanceof TextField || node instanceof ComboBox<?>) && node.getId() != null
+                    && node != patientIdField) {
+                inputs.add(node);
             }
         }
+        return inputs;
     }
 
     public void setController(ApplicationController controller) {
@@ -116,14 +201,61 @@ public class ApplicationView {
     }
 
     /**
+     * Submits one patient record for classification (SR-F1-P, Figure C2).
+     */
+    public void requestPrediction(PatientRecord record) {
+        controller.requestPrediction(record);
+    }
+
+    /**
+     * Submits a file of patient records for classification (SR-F1-P step 6). The file is
+     * processed in the background; the results replace the contents of the results table.
+     */
+    public void requestBatchPrediction(File batchFile) {
+        runInBackground("Classifying the records in " + batchFile.getName() + "…",
+                () -> controller.requestBatchPrediction(batchFile));
+    }
+
+    /**
+     * Records the classification result the user selected for review, or null for none.
+     */
+    public void selectResult(PredictionResult result) {
+        this.selectedResult = result;
+    }
+
+    public PredictionResult getSelectedResult() {
+        return selectedResult;
+    }
+
+    /**
+     * Adds a classified record to the results table and selects it (Figure C2:
+     * "result becomes selectedResult"). Safe to call from any thread.
+     */
+    public void displayClassification(PredictionResult result) {
+        runOnUiThread(() -> {
+            resultsTable.getItems().add(result);
+            resultsTable.getSelectionModel().select(result);
+            resultsTable.scrollTo(result);
+        });
+    }
+
+    /**
+     * Replaces the results table with the results of an uploaded file, in the file's order.
+     * Rows of invalid records show their error message. Safe to call from any thread.
+     */
+    public void displayBatchResults(List<PredictionResult> results) {
+        runOnUiThread(() -> {
+            resultsTable.getSelectionModel().clearSelection();
+            resultsTable.getItems().setAll(results);
+            resultsTable.scrollTo(0);
+        });
+    }
+
+    /**
      * Shows a message in the message bar. Safe to call from any thread.
      */
     public void displayMessage(String message) {
-        if (Platform.isFxApplicationThread()) {
-            messageLabel.setText(message);
-        } else {
-            Platform.runLater(() -> messageLabel.setText(message));
-        }
+        runOnUiThread(() -> messageLabel.setText(message));
     }
 
     // ----- Button handlers -----
@@ -135,12 +267,33 @@ public class ApplicationView {
 
     @FXML
     private void handleUploadPatientFile() {
-        displayMessage("Uploading a patient file will be available in a later stage.");
+        File file = chooseCsvFile("Choose a patient file");
+        if (file == null) {
+            displayMessage("No patient file was chosen.");
+        } else {
+            requestBatchPrediction(file);
+        }
     }
 
+    /**
+     * Builds a patient record from the form; blank fields and "(not provided)" are missing values.
+     * The form is kept, so the user can change a value and classify again.
+     */
     @FXML
     private void handleClassify() {
-        displayMessage("Classifying a patient record will be available in a later stage.");
+        Map<String, String> values = new LinkedHashMap<>();
+        for (Node input : featureInputs()) {
+            String value;
+            if (input instanceof TextField textField) {
+                value = textField.getText();
+            } else {
+                Object choice = ((ComboBox<?>) input).getValue();
+                value = (choice == null || NOT_PROVIDED.equals(choice)) ? "" : choice.toString();
+            }
+            values.put(input.getId(), value == null ? "" : value);
+        }
+        String patientId = patientIdField.getText() == null ? "" : patientIdField.getText().trim();
+        requestPrediction(new PatientRecord(patientId.isEmpty() ? null : patientId, values, null));
     }
 
     @FXML
@@ -171,24 +324,36 @@ public class ApplicationView {
 
     /**
      * Runs a long task on a background thread so the window stays responsive. While it runs, the
-     * message bar shows the task with a spinning indicator and "Train new model…" is disabled.
+     * message bar shows the task with a spinning indicator, and training, uploading and
+     * classifying are disabled.
      */
     private void runInBackground(String taskMessage, Runnable task) {
-        trainButton.setDisable(true);
-        busyIndicator.setVisible(true);
+        setBusy(true);
         displayMessage(taskMessage);
         Thread worker = new Thread(() -> {
             try {
                 task.run();
             } finally {
-                Platform.runLater(() -> {
-                    busyIndicator.setVisible(false);
-                    trainButton.setDisable(false);
-                });
+                Platform.runLater(() -> setBusy(false));
             }
         }, "background-task");
         worker.setDaemon(true);
         worker.start();
+    }
+
+    private void setBusy(boolean busy) {
+        busyIndicator.setVisible(busy);
+        trainButton.setDisable(busy);
+        uploadPatientFileButton.setDisable(busy);
+        classifyButton.setDisable(busy);
+    }
+
+    private static void runOnUiThread(Runnable action) {
+        if (Platform.isFxApplicationThread()) {
+            action.run();
+        } else {
+            Platform.runLater(action);
+        }
     }
 
     /**

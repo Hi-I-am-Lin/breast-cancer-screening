@@ -199,11 +199,11 @@
                 <TableView fx:id="resultsTable" VBox.vgrow="ALWAYS">
                     <placeholder><Label text="No records classified yet."/></placeholder>
                     <columns>
-                        <TableColumn text="#" prefWidth="45"/>
-                        <TableColumn text="Patient ID" prefWidth="90"/>
-                        <TableColumn text="Result" prefWidth="290"/>
-                        <TableColumn text="Positive votes" prefWidth="100"/>
-                        <TableColumn text="Negative votes" prefWidth="100"/>
+                        <TableColumn fx:id="rowNumberColumn" text="#" prefWidth="45" sortable="false"/>
+                        <TableColumn fx:id="patientIdColumn" text="Patient ID" prefWidth="90" sortable="false"/>
+                        <TableColumn fx:id="resultColumn" text="Result" prefWidth="420" sortable="false"/>
+                        <TableColumn fx:id="positiveVotesColumn" text="Positive votes" prefWidth="105" sortable="false"/>
+                        <TableColumn fx:id="negativeVotesColumn" text="Negative votes" prefWidth="105" sortable="false"/>
                     </columns>
                 </TableView>
             </VBox>
