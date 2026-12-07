@@ -242,11 +242,11 @@
                         <TableView fx:id="similarCasesTable" VBox.vgrow="ALWAYS">
                             <placeholder><Label text="No similar cases to show."/></placeholder>
                             <columns>
-                                <TableColumn text="Rank" prefWidth="50"/>
-                                <TableColumn text="Patient ID" prefWidth="90"/>
-                                <TableColumn text="Comparison values" prefWidth="280"/>
-                                <TableColumn text="Known outcome" prefWidth="140"/>
-                                <TableColumn text="Difference score" prefWidth="120"/>
+                                <TableColumn fx:id="similarRankColumn" text="Rank" prefWidth="50" sortable="false"/>
+                                <TableColumn fx:id="similarIdColumn" text="Patient ID" prefWidth="90" sortable="false"/>
+                                <TableColumn fx:id="similarValuesColumn" text="Comparison values" prefWidth="330" sortable="false"/>
+                                <TableColumn fx:id="similarOutcomeColumn" text="Known outcome" prefWidth="130" sortable="false"/>
+                                <TableColumn fx:id="similarScoreColumn" text="Difference score" prefWidth="120" sortable="false"/>
                             </columns>
                         </TableView>
                     </VBox>

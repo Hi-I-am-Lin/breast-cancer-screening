@@ -7,8 +7,8 @@ import java.util.List;
  * Controller component: receives each request from the View, calls the Model,
  * and passes the result or an error message back to the View.
  *
- * Implemented so far: the start-up choice, loading the saved model, training, prediction, and the
- * decision summary.
+ * It handles the start-up choice, loading the saved model, training, prediction, the decision
+ * summary, and similar-case retrieval.
  */
 public class ApplicationController {
 
@@ -133,6 +133,29 @@ public class ApplicationController {
             view.displayMessage("Decision summary for " + patient + ": " + features
                     + ". They show what the model checked, not what caused the result.");
         } catch (IllegalStateException e) {
+            view.displayMessage(e.getMessage());
+        }
+    }
+
+    /**
+     * Shows the training records most similar to the selected patient record, with their known
+     * outcomes (SR-F3, Figure C5), or a message explaining why retrieval could not proceed.
+     *
+     * @param featureNames comparison features chosen by the user; empty for the default (BMI)
+     */
+    public void requestSimilarCases(PatientRecord record, List<String> featureNames) {
+        if (!trainingDataset.hasTrainedModel()) {
+            view.displayMessage(NO_MODEL_MESSAGE);
+            return;
+        }
+        try {
+            SimilarCaseResult similarCases = trainingDataset.findSimilarCases(record, featureNames);
+            view.displaySimilarCases(similarCases);
+            int count = similarCases.cases.size();
+            String patient = isBlank(record.getRecordId()) ? "the selected patient" : "patient " + record.getRecordId();
+            view.displayMessage(String.format("%d similar training record%s for %s, compared on %s.",
+                    count, count == 1 ? "" : "s", patient, String.join(", ", similarCases.featuresUsed)));
+        } catch (IllegalArgumentException e) {
             view.displayMessage(e.getMessage());
         }
     }

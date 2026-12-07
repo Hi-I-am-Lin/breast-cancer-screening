@@ -23,13 +23,17 @@ import java.util.Random;
  * It validates and preprocesses the training data, and trains the random forest by passing it
  * one encoded bootstrap sample at a time (SR-F1-T, Figure C1).
  *
- * Implemented so far: training and saving the model (SR-F1-T), loading the saved model (SR-F1-L),
- * and reading files of patient records to classify (SR-F1-P).
+ * It trains and saves the model (SR-F1-T), loads the saved model (SR-F1-L), reads files of
+ * patient records to classify (SR-F1-P), and retrieves similar training records (SR-F3).
  */
 public class TrainingDataset {
 
     /** Number of decision trees in the forest (UR-N2, SR-F1-T step 4). */
     private final int treeCount = 99;
+    /** Most similar training records shown by similar-case retrieval (SR-F3). */
+    private final int similarCaseLimit = 10;
+    /** Comparison feature used when the user selects none (SR-F3 step 1). */
+    private final String defaultComparisonFeature = "BMI";
     /** Invalid records listed in the error message when training stops (the rest are counted). */
     private static final int MAX_LISTED_ERRORS = 5;
     /** Written first in the model file, to recognise a file saved by this program. */
@@ -146,6 +150,96 @@ public class TrainingDataset {
             this.forest = null;
             throw new IllegalStateException("The saved model could not be loaded: " + e.getMessage(), e);
         }
+    }
+
+    /**
+     * Finds the training records most similar to the selected patient record (SR-F3).
+     * Comparison features default to BMI and must be prediction features. Each eligible training
+     * record is scored by the mean difference over the usable comparison features: for a
+     * non-binary numerical feature the absolute difference divided by the feature's training
+     * range, for a binary or categorical feature 0 if the values match and 1 otherwise.
+     * Records are ranked by increasing score, ties in their original training order.
+     * Neither the selected record nor the training records are changed.
+     *
+     * @param featureNames comparison features chosen by the user; empty for the default
+     * @return up to ten similar cases and the features used
+     * @throws IllegalArgumentException with an explanatory message if retrieval cannot proceed
+     */
+    public SimilarCaseResult findSimilarCases(PatientRecord record, List<String> featureNames) {
+        List<PatientRecord> trainingRecords = records;
+        if (trainingRecords == null) {
+            throw new IllegalStateException("No training records are loaded.");
+        }
+
+        // Step 1: the comparison features, in the schema's feature order.
+        List<String> requested = (featureNames == null || featureNames.isEmpty())
+                ? List.of(defaultComparisonFeature) : featureNames;
+        for (String feature : requested) {
+            if (!schema.featureOrder.contains(feature)) {
+                throw new IllegalArgumentException(feature + " is not a prediction feature and cannot be used for comparison.");
+            }
+        }
+        List<String> features = new ArrayList<>();
+        for (String feature : schema.featureOrder) {
+            if (requested.contains(feature)) {
+                features.add(feature);
+            }
+        }
+
+        // Step 2: the selected record must have every comparison value; eligible training records too.
+        List<String> missing = new ArrayList<>();
+        for (String feature : features) {
+            if (!record.hasValue(feature)) {
+                missing.add(feature);
+            }
+        }
+        if (!missing.isEmpty()) {
+            throw new IllegalArgumentException("The selected record has no value for " + String.join(", ", missing)
+                    + (missing.size() == 1 ? ", which is needed for comparison." : ", which are needed for comparison."));
+        }
+        String selectedId = record.getRecordId();
+        List<PatientRecord> eligible = new ArrayList<>();
+        for (PatientRecord candidate : trainingRecords) {
+            boolean isSelectedRecord = selectedId != null && !selectedId.isBlank() && selectedId.equals(candidate.getRecordId());
+            if (!isSelectedRecord && outcomeLabelOf(candidate) != null && features.stream().allMatch(candidate::hasValue)) {
+                eligible.add(candidate);
+            }
+        }
+        if (eligible.isEmpty()) {
+            throw new IllegalArgumentException("No training records with complete comparison values are available");
+        }
+
+        // Step 3: drop numerical features whose training range is zero.
+        List<String> usable = new ArrayList<>();
+        Map<String, Double> ranges = new HashMap<>();
+        for (String feature : features) {
+            if (schema.featureTypes.get(feature) == FeatureType.NON_BINARY_NUMERICAL) {
+                double range = rangeOf(feature);
+                if (range == 0) {
+                    continue;
+                }
+                ranges.put(feature, range);
+            }
+            usable.add(feature);
+        }
+        if (usable.isEmpty()) {
+            throw new IllegalArgumentException("Similarity cannot be calculated because no usable comparison features remain");
+        }
+
+        // Steps 4-6: score every eligible record and rank them; List.sort is stable, so ties keep the original order.
+        List<SimilarCase> scored = new ArrayList<>(eligible.size());
+        for (PatientRecord candidate : eligible) {
+            double total = 0;
+            for (String feature : usable) {
+                total += featureDifference(feature, record.getValue(feature), candidate.getValue(feature),
+                        ranges.getOrDefault(feature, 0.0));
+            }
+            scored.add(new SimilarCase(candidate, total / usable.size()));
+        }
+        scored.sort((a, b) -> Double.compare(a.differenceScore, b.differenceScore));
+
+        // Step 7: the top ten, or all eligible records if fewer.
+        return new SimilarCaseResult(scored.subList(0, Math.min(similarCaseLimit, scored.size())), usable);
     }
 
     /**
@@ -360,6 +454,35 @@ public class TrainingDataset {
         return a.featureOrder.equals(b.featureOrder)
                 && a.featureTypes.equals(b.featureTypes)
                 && a.encodingRules.equals(b.encodingRules);
+    }
+
+    /**
+     * Range (maximum minus minimum) of a numerical feature's valid, non-missing values in the
+     * training records (SR-F3 step 3).
+     */
+    private double rangeOf(String featureName) {
+        double min = Double.POSITIVE_INFINITY;
+        double max = Double.NEGATIVE_INFINITY;
+        for (PatientRecord record : records) {
+            if (record.hasValue(featureName)) {
+                double value = Double.parseDouble(record.getValue(featureName).trim());
+                min = Math.min(min, value);
+                max = Math.max(max, value);
+            }
+        }
+        return max < min ? 0 : max - min;
+    }
+
+    /**
+     * Difference between two values of one comparison feature (SR-F3 step 4): for a non-binary
+     * numerical feature, the absolute difference divided by the training range; for a binary or
+     * categorical feature, 0 if the values match (ignoring case and surrounding spaces) and 1 otherwise.
+     */
+    private double featureDifference(String featureName, String a, String b, double range) {
+        if (schema.featureTypes.get(featureName) == FeatureType.NON_BINARY_NUMERICAL) {
+            return Math.abs(Double.parseDouble(a.trim()) - Double.parseDouble(b.trim())) / range;
+        }
+        return a.trim().equalsIgnoreCase(b.trim()) ? 0 : 1;
     }
 
     // ----- Helpers -----

@@ -34,10 +34,9 @@ import javafx.stage.Window;
  * View component: captures user input and displays messages and results.
  * The layout is defined in main-view.fxml; this class is its FXML controller.
  *
- * Implemented so far: the start-up choice, loading the saved model, training from a chosen file,
+ * It provides the start-up choice, loading the saved model, training from a chosen file,
  * classifying an entered record or an uploaded file with the results table, the decision summary,
- * and the message bar with a busy indicator. The similar-case button shows a placeholder message
- * until its stage is implemented.
+ * similar-case retrieval, and the message bar with a busy indicator.
  */
 public class ApplicationView {
 
@@ -68,6 +67,18 @@ public class ApplicationView {
     @FXML private TableColumn<CheckedFeature, String> summaryFeatureColumn;
     @FXML private TableColumn<CheckedFeature, String> summaryValueColumn;
     @FXML private TableColumn<CheckedFeature, String> summaryCountColumn;
+    @FXML private TableView<SimilarCase> similarCasesTable;
+    @FXML private TableColumn<SimilarCase, String> similarRankColumn;
+    @FXML private TableColumn<SimilarCase, String> similarIdColumn;
+    @FXML private TableColumn<SimilarCase, String> similarValuesColumn;
+    @FXML private TableColumn<SimilarCase, String> similarOutcomeColumn;
+    @FXML private TableColumn<SimilarCase, String> similarScoreColumn;
+    @FXML private Label featuresUsedLabel;
+
+    /** Comparison features the user chose for the latest similar-case request (empty for the default). */
+    private List<String> requestedComparisonFeatures = List.of();
+    /** Features used by the similar cases currently shown. */
+    private List<String> shownComparisonFeatures = List.of();
     @FXML private ProgressIndicator busyIndicator;
     @FXML private Label messageLabel;
     @FXML private GridPane recordForm;
@@ -93,6 +104,35 @@ public class ApplicationView {
         }
         setUpResultsTable();
         setUpSummaryTable();
+        setUpSimilarCasesTable();
+    }
+
+    /**
+     * Shows one similar training record per row: rank, Patient ID, its values of the comparison
+     * features used, its known outcome and its difference score.
+     */
+    private void setUpSimilarCasesTable() {
+        similarRankColumn.setCellFactory(column -> new TableCell<>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty ? null : String.valueOf(getIndex() + 1));
+            }
+        });
+        similarIdColumn.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().record.getRecordId()));
+        similarValuesColumn.setCellValueFactory(cell -> {
+            List<String> values = new ArrayList<>();
+            for (String feature : shownComparisonFeatures) {
+                values.add(feature + " = " + cell.getValue().record.getValue(feature).trim());
+            }
+            return new SimpleStringProperty(String.join("; ", values));
+        });
+        similarOutcomeColumn.setCellValueFactory(cell -> {
+            String outcome = cell.getValue().record.getOutcomeValue().trim();
+            return new SimpleStringProperty(outcome + ("1".equals(outcome) ? " (Cancer)" : " (No cancer)"));
+        });
+        similarScoreColumn.setCellValueFactory(cell ->
+                new SimpleStringProperty(String.format("%.3f", cell.getValue().differenceScore)));
     }
 
     /**
@@ -252,6 +292,37 @@ public class ApplicationView {
     public void selectResult(PredictionResult result) {
         this.selectedResult = result;
         summaryTable.getItems().clear();
+        similarCasesTable.getItems().clear();
+        featuresUsedLabel.setText("");
+    }
+
+    /**
+     * Asks for the training records most similar to the selected record (SR-F3, Figure C5).
+     *
+     * @param featureNames the comparison features chosen by the user; empty for the default (BMI)
+     */
+    public void requestSimilarCases(PatientRecord record, List<String> featureNames) {
+        requestedComparisonFeatures = List.copyOf(featureNames);
+        controller.requestSimilarCases(record, featureNames);
+    }
+
+    /**
+     * Shows the similar cases, closest first, and identifies the features used to calculate
+     * similarity, including any chosen feature that was not usable. Safe to call from any thread.
+     */
+    public void displaySimilarCases(SimilarCaseResult similarCaseResult) {
+        runOnUiThread(() -> {
+            shownComparisonFeatures = similarCaseResult.featuresUsed;
+            List<String> notUsed = new ArrayList<>(requestedComparisonFeatures);
+            notUsed.removeAll(similarCaseResult.featuresUsed);
+            String text = "Features used: " + String.join(", ", similarCaseResult.featuresUsed) + ".";
+            if (!notUsed.isEmpty()) {
+                text += " Not used: " + String.join(", ", notUsed) + " (every training record has the same value).";
+            }
+            featuresUsedLabel.setText(text);
+            similarCasesTable.getItems().setAll(similarCaseResult.cases);
+            similarCasesTable.scrollTo(0);
+        });
     }
 
     /**
@@ -360,9 +431,28 @@ public class ApplicationView {
         requestDecisionSummary();
     }
 
+    /**
+     * Takes the record of the selected result (Figure C5) and the checked comparison features,
+     * in schema order, and requests similar cases.
+     */
     @FXML
     private void handleFindSimilarCases() {
-        displayMessage("Similar-case retrieval will be available in a later stage.");
+        PredictionResult result = getSelectedResult();
+        if (result == null) {
+            displayMessage("Please classify or select a patient record first.");
+            return;
+        }
+        if (!result.isValid()) {
+            displayMessage("The selected record could not be classified.");
+            return;
+        }
+        List<String> featureNames = new ArrayList<>();
+        for (Node node : comparisonFeaturePane.getChildren()) {
+            if (node instanceof CheckBox checkBox && checkBox.isSelected()) {
+                featureNames.add(checkBox.getText());
+            }
+        }
+        requestSimilarCases(result.getRecord(), featureNames);
     }
 
     // ----- Helpers -----
