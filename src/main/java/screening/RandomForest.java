@@ -24,6 +24,8 @@ public class RandomForest implements Serializable {
     private final String modelId;
     /** A record is classified as cancer-positive if at least this many trees vote for it (SR-F1-P step 4). */
     private final int positiveVoteThreshold = 50;
+    /** Number of features shown in a decision summary (SR-F2). */
+    private final int summaryLimit = 3;
     /** Number of randomly selected features considered at each split (SR-F1-T step 5). */
     private final int featuresPerSplit = 4;
 
@@ -97,6 +99,56 @@ public class RandomForest implements Serializable {
             }
         }
         return results;
+    }
+
+    /**
+     * Lists up to three prediction features checked by the largest number of trees on the
+     * selected record's decision paths, with the patient's original values (SR-F2).
+     * Ties are resolved by the schema's feature order. The record, the result and this forest
+     * are not changed; only an encoded copy of the record is used to trace the paths.
+     *
+     * @return the ranked features; empty if no tree checked any feature
+     * @throws IllegalStateException if the result was not produced by this forest
+     */
+    public List<CheckedFeature> summarizeDecision(PredictionResult result) {
+        if (!modelId.equals(result.getModelId())) {
+            throw new IllegalStateException(
+                    "The model has changed since this record was classified. Please classify the record again.");
+        }
+        PatientRecord record = result.getRecord();
+        int[] treeCounts = countTreesCheckingFeatures(record.encode(schema, replacementValues));
+
+        List<Integer> ranked = new ArrayList<>();
+        for (int feature = 0; feature < treeCounts.length; feature++) {
+            if (treeCounts[feature] > 0) {
+                ranked.add(feature);
+            }
+        }
+        // Highest count first; equal counts keep the schema's feature order (the sort is stable).
+        ranked.sort((a, b) -> Integer.compare(treeCounts[b], treeCounts[a]));
+
+        List<CheckedFeature> summary = new ArrayList<>();
+        for (int feature : ranked.subList(0, Math.min(summaryLimit, ranked.size()))) {
+            String name = schema.featureOrder.get(feature);
+            String originalValue = record.getValue(name);
+            String replacementValue = originalValue == null ? replacementValues.get(name) : null;
+            summary.add(new CheckedFeature(name, originalValue, replacementValue, treeCounts[feature]));
+        }
+        return summary;
+    }
+
+    /**
+     * For each feature, counts the trees whose decision path for the encoded record checked it
+     * at least once (SR-F2 step 4).
+     */
+    private int[] countTreesCheckingFeatures(List<Double> vector) {
+        int[] counts = new int[schema.featureOrder.size()];
+        for (DecisionTree tree : trees) {
+            for (int feature : tree.getCheckedFeatures(vector)) {
+                counts[feature]++;
+            }
+        }
+        return counts;
     }
 
     /**

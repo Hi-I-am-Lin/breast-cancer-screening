@@ -154,6 +154,21 @@ public class DecisionTree implements Serializable {
         return node.predictedLabel;
     }
 
+    /**
+     * Follows an encoded record from this node to a leaf and returns the indices of the features
+     * checked at the decision steps on that path (SR-F2 step 3). A feature checked more than once
+     * appears once; a single leaf checks no feature.
+     */
+    public Set<Integer> getCheckedFeatures(List<Double> vector) {
+        Set<Integer> checked = new HashSet<>();
+        DecisionTree node = this;
+        while (!node.isLeaf()) {
+            checked.add(node.splitFeatureIndex);
+            node = node.goesLeft(vector.get(node.splitFeatureIndex)) ? node.leftChild : node.rightChild;
+        }
+        return checked;
+    }
+
     // ----- Node setters -----
 
     private void setNumericalSplit(int featureIndex, double threshold, DecisionTree left, DecisionTree right) {

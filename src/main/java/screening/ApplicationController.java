@@ -7,7 +7,8 @@ import java.util.List;
  * Controller component: receives each request from the View, calls the Model,
  * and passes the result or an error message back to the View.
  *
- * Implemented so far: the start-up choice, loading the saved model, training, and prediction.
+ * Implemented so far: the start-up choice, loading the saved model, training, prediction, and the
+ * decision summary.
  */
 public class ApplicationController {
 
@@ -94,6 +95,44 @@ public class ApplicationController {
             view.displayMessage(String.format("%,d records classified (%d with errors). Response time: %.0f ms.",
                     results.size(), errors, milliseconds));
         } catch (IllegalArgumentException e) {
+            view.displayMessage(e.getMessage());
+        }
+    }
+
+    /**
+     * Shows the decision summary of the selected classification result (SR-F2, Figure C4):
+     * up to three features checked by the most trees, or a message explaining why there is none.
+     */
+    public void requestDecisionSummary() {
+        PredictionResult result = view.getSelectedResult();
+        RandomForest forest = trainingDataset.getForest();
+        if (result == null) {
+            view.displayMessage("Please classify or select a patient record first.");
+            return;
+        }
+        if (!result.isValid()) {
+            view.displayMessage("The selected record could not be classified.");
+            return;
+        }
+        if (forest == null) {
+            view.displayMessage(NO_MODEL_MESSAGE);
+            return;
+        }
+        try {
+            List<CheckedFeature> checkedFeatures = forest.summarizeDecision(result);
+            if (checkedFeatures.isEmpty()) {
+                view.displayMessage("The model reached this result without checking any patient information.");
+                return;
+            }
+            view.displayDecisionSummary(checkedFeatures);
+            String patient = isBlank(result.getRecord().getRecordId())
+                    ? "the selected patient" : "patient " + result.getRecord().getRecordId();
+            String features = checkedFeatures.size() == 1
+                    ? "the feature checked by the most trees"
+                    : "the " + checkedFeatures.size() + " features checked by the most trees";
+            view.displayMessage("Decision summary for " + patient + ": " + features
+                    + ". They show what the model checked, not what caused the result.");
+        } catch (IllegalStateException e) {
             view.displayMessage(e.getMessage());
         }
     }

@@ -35,9 +35,9 @@ import javafx.stage.Window;
  * The layout is defined in main-view.fxml; this class is its FXML controller.
  *
  * Implemented so far: the start-up choice, loading the saved model, training from a chosen file,
- * classifying an entered record or an uploaded file with the results table, and the message bar
- * with a busy indicator. The decision summary and similar-case buttons show a placeholder message
- * until their stage is implemented.
+ * classifying an entered record or an uploaded file with the results table, the decision summary,
+ * and the message bar with a busy indicator. The similar-case button shows a placeholder message
+ * until its stage is implemented.
  */
 public class ApplicationView {
 
@@ -63,6 +63,11 @@ public class ApplicationView {
     @FXML private TableColumn<PredictionResult, String> resultColumn;
     @FXML private TableColumn<PredictionResult, String> positiveVotesColumn;
     @FXML private TableColumn<PredictionResult, String> negativeVotesColumn;
+    @FXML private TableView<CheckedFeature> summaryTable;
+    @FXML private TableColumn<CheckedFeature, String> summaryRankColumn;
+    @FXML private TableColumn<CheckedFeature, String> summaryFeatureColumn;
+    @FXML private TableColumn<CheckedFeature, String> summaryValueColumn;
+    @FXML private TableColumn<CheckedFeature, String> summaryCountColumn;
     @FXML private ProgressIndicator busyIndicator;
     @FXML private Label messageLabel;
     @FXML private GridPane recordForm;
@@ -87,6 +92,29 @@ public class ApplicationView {
             comparisonFeaturePane.getChildren().add(new CheckBox(node.getId()));
         }
         setUpResultsTable();
+        setUpSummaryTable();
+    }
+
+    /**
+     * Shows one checked feature per row: rank, name, the patient's original value (or "missing"
+     * with the replacement value used) and the number of trees that checked it.
+     */
+    private void setUpSummaryTable() {
+        summaryRankColumn.setCellFactory(column -> new TableCell<>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty ? null : String.valueOf(getIndex() + 1));
+            }
+        });
+        summaryFeatureColumn.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().featureName));
+        summaryValueColumn.setCellValueFactory(cell -> {
+            CheckedFeature feature = cell.getValue();
+            return new SimpleStringProperty(feature.originalValue != null
+                    ? feature.originalValue
+                    : "missing (replaced with " + feature.replacementValue + ")");
+        });
+        summaryCountColumn.setCellValueFactory(cell -> new SimpleStringProperty(String.valueOf(cell.getValue().treeCount)));
     }
 
     /**
@@ -218,9 +246,26 @@ public class ApplicationView {
 
     /**
      * Records the classification result the user selected for review, or null for none.
+     * A decision summary of the previously selected result is cleared, so it is never shown
+     * for the wrong record.
      */
     public void selectResult(PredictionResult result) {
         this.selectedResult = result;
+        summaryTable.getItems().clear();
+    }
+
+    /**
+     * Asks for the decision summary of the selected result (SR-F2, Figure C4).
+     */
+    public void requestDecisionSummary() {
+        controller.requestDecisionSummary();
+    }
+
+    /**
+     * Shows the ranked features of a decision summary. Safe to call from any thread.
+     */
+    public void displayDecisionSummary(List<CheckedFeature> checkedFeatures) {
+        runOnUiThread(() -> summaryTable.getItems().setAll(checkedFeatures));
     }
 
     public PredictionResult getSelectedResult() {
@@ -312,7 +357,7 @@ public class ApplicationView {
 
     @FXML
     private void handleDecisionSummary() {
-        displayMessage("The decision summary will be available in a later stage.");
+        requestDecisionSummary();
     }
 
     @FXML
