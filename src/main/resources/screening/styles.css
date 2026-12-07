@@ -1,49 +1,240 @@
-/* Styles for the screening application */
+/*
+ * Styles for the screening application.
+ * Base theme: AtlantaFX Cupertino Light (set in MainApp). This file adds a light "frosted glass"
+ * look: a soft gradient backdrop with blurred colour glows, and translucent rounded cards on top.
+ */
 
-.main-pane {
+/* ===== Backdrop ===== */
+
+.backdrop {
+    -fx-background-color: linear-gradient(to bottom right, #e8eefb 0%, #eef0fa 45%, #f6eef5 100%);
     -fx-font-size: 13px;
-    -fx-background-color: #f4f6f9;
 }
 
-.panel {
-    -fx-padding: 10;
-    -fx-background-color: #f4f6f9;
+.glow { -fx-opacity: 0.55; }
+.glow-blue   { -fx-fill: #8fb8ff; }
+.glow-purple { -fx-fill: #c3a8ff; }
+.glow-pink   { -fx-fill: #ffb8d2; }
+.glow-teal   { -fx-fill: #8fe0d8; }
+
+.main-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 16;
+}
+
+/* ===== Glass cards ===== */
+
+.glass-card {
+    -fx-background-color: rgba(255, 255, 255, 0.66);
+    -fx-background-radius: 18;
+    -fx-border-color: rgba(255, 255, 255, 0.9);
+    -fx-border-radius: 18;
+    -fx-border-width: 1;
+    -fx-padding: 14 16 14 16;
+    -fx-effect: dropshadow(gaussian, rgba(40, 60, 110, 0.14), 28, 0.15, 0, 8);
+}
+
+.title-bar {
+    -fx-padding: 10 14 10 18;
+}
+
+.app-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1c1c1e;
+}
+
+.app-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6e6e73;
 }
 
 .section-title {
     -fx-font-size: 15px;
     -fx-font-weight: bold;
-    -fx-text-fill: #1f3a5f;
+    -fx-text-fill: #1c1c1e;
 }
 
 .hint {
-    -fx-text-fill: #5b6573;
+    -fx-text-fill: #6e6e73;
     -fx-font-size: 12px;
 }
 
+/* ===== Message bar ===== */
+
 .message-bar {
-    -fx-padding: 8 12 8 12;
-    -fx-background-color: #e6eef8;
-    -fx-border-color: #c3d3e8;
-    -fx-border-width: 0 0 1 0;
+    -fx-background-color: rgba(232, 241, 255, 0.78);
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(255, 255, 255, 0.9);
+    -fx-border-radius: 12;
+    -fx-padding: 9 14 9 14;
+    -fx-effect: dropshadow(gaussian, rgba(40, 60, 110, 0.10), 18, 0.1, 0, 4);
 }
 
 .message-bar .label {
-    -fx-text-fill: #1f3a5f;
+    -fx-text-fill: #1d3d6e;
 }
 
-.form-scroll {
+/* ===== Layout containers that should not paint over the glass ===== */
+
+.glass-split,
+.glass-split > .split-pane-divider {
     -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.glass-split > .split-pane-divider {
+    -fx-padding: 0 0 12 0;   /* gap between the two cards */
+}
+
+.form-scroll,
+.form-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.glass-card .tab-pane,
+.glass-card .tab-pane > .tab-content-area {
+    -fx-background-color: transparent;
+}
+
+.tab-body {
+    -fx-padding: 12 0 0 0;
+}
+
+/* Tabs as an iOS-style segmented control: a light grey track with a white selected segment */
+.glass-card .tab-pane > .tab-header-area {
+    -fx-padding: 0;
+}
+
+.glass-card .tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-effect: null;
+}
+
+.glass-card .tab-pane > .tab-header-area > .headers-region {
+    -fx-background-color: rgba(118, 118, 128, 0.12);
+    -fx-background-radius: 10;
+    -fx-padding: 3;
+}
+
+.glass-card .tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 5 18 5 18;
+}
+
+.glass-card .tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.14), 6, 0, 0, 1);
+}
+
+.glass-card .tab-pane > .tab-header-area > .headers-region > .tab > .tab-container,
+.glass-card .tab-pane > .tab-header-area > .headers-region > .tab:selected > .tab-container {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-effect: null;
+}
+
+.glass-card .tab-pane > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: #3a3a3c;
+}
+
+.glass-card .tab-pane > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: #1c1c1e;
+    -fx-font-weight: bold;
+}
+
+/* ===== Start dialog ===== */
+
+.glass-dialog {
+    -fx-background-color: linear-gradient(to bottom right, #eef3fd 0%, #f2f0fb 55%, #f8f0f5 100%);
+    -fx-padding: 6 10 10 10;
+}
+
+.glass-dialog > .header-panel {
+    -fx-background-color: transparent;
+    -fx-padding: 14 12 6 12;
+}
+
+.glass-dialog > .header-panel > .label {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1c1c1e;
+}
+
+.glass-dialog > .content {
+    -fx-background-color: rgba(255, 255, 255, 0.72);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(255, 255, 255, 0.95);
+    -fx-border-radius: 14;
+    -fx-padding: 14 16 14 16;
+    -fx-effect: dropshadow(gaussian, rgba(40, 60, 110, 0.12), 20, 0.1, 0, 5);
+}
+
+.glass-dialog > .content.label {
+    -fx-text-fill: #3a3a3c;
+}
+
+.glass-dialog > .button-bar {
+    -fx-padding: 12 2 2 2;
+}
+
+/* ===== Buttons ===== */
+
+.button {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 6 14 6 14;
+}
+
+/* ===== Tables ===== */
+
+.glass-card .table-view {
+    -fx-background-color: rgba(255, 255, 255, 0.72);
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(60, 60, 67, 0.12);
+    -fx-border-radius: 12;
+    -fx-padding: 2;
+}
+
+.glass-card .table-view .column-header-background {
+    -fx-background-color: rgba(245, 247, 252, 0.95);
+    -fx-background-radius: 11 11 0 0;
+}
+
+.glass-card .table-view .column-header,
+.glass-card .table-view .filler {
+    -fx-background-color: transparent;
+}
+
+.glass-card .table-row-cell {
+    -fx-background-color: transparent;
+}
+
+.glass-card .table-row-cell:odd {
+    -fx-background-color: rgba(242, 245, 252, 0.6);
+}
+
+.glass-card .table-row-cell:selected {
+    -fx-background-color: #0a84ff;
+}
+
+.glass-card .table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
 }
 
 /* Classification results: highlight "Further Medical Evaluation Recommended" and grey out errors */
 .result-positive .table-cell {
-    -fx-text-fill: #b54708;
+    -fx-text-fill: #c2410c;
     -fx-font-weight: bold;
 }
 
 .result-error .table-cell {
-    -fx-text-fill: #6b7280;
+    -fx-text-fill: #8e8e93;
     -fx-font-style: italic;
 }
 

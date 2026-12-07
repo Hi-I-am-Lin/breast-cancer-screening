@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import atlantafx.base.theme.CupertinoLight;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -26,6 +27,9 @@ public class MainApp extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
+        // Apple-style base theme for all controls (AtlantaFX Cupertino Light); styles.css adds the glass look.
+        Application.setUserAgentStylesheet(new CupertinoLight().getUserAgentStylesheet());
+
         // Load the window content from main-view.fxml (src/main/resources/screening/)
         FXMLLoader loader = new FXMLLoader(MainApp.class.getResource("main-view.fxml"));
         Parent root = loader.load();

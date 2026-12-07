@@ -28,6 +28,12 @@
             <artifactId>javafx-fxml</artifactId>
             <version>${javafx.version}</version>
         </dependency>
+        <!-- AtlantaFX: modern JavaFX theme (Cupertino Light, Apple-style controls) -->
+        <dependency>
+            <groupId>io.github.mkpaz</groupId>
+            <artifactId>atlantafx-base</artifactId>
+            <version>2.0.1</version>
+        </dependency>
 
         <!-- JUnit 5: unit testing -->
         <dependency>

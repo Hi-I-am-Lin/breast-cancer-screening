@@ -6,15 +6,18 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressIndicator?>
 <?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.effect.GaussianBlur?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.GridPane?>
@@ -28,21 +31,43 @@
   Each input in the patient record form has an id equal to the dataset column name,
   so ApplicationView can read the form without a separate list of feature names.
 -->
-<BorderPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="screening.ApplicationView"
-            stylesheets="@styles.css"
-            styleClass="main-pane">
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="screening.ApplicationView"
+           stylesheets="@styles.css"
+           styleClass="backdrop">
 
-    <!-- ===== Top: toolbar and message bar ===== -->
+    <!-- Soft coloured light behind the glass cards -->
+    <Pane mouseTransparent="true" managed="false">
+        <Circle styleClass="glow, glow-blue" centerX="160" centerY="120" radius="230">
+            <effect><GaussianBlur radius="63"/></effect>
+        </Circle>
+        <Circle styleClass="glow, glow-purple" centerX="1020" centerY="160" radius="260">
+            <effect><GaussianBlur radius="63"/></effect>
+        </Circle>
+        <Circle styleClass="glow, glow-pink" centerX="760" centerY="700" radius="250">
+            <effect><GaussianBlur radius="63"/></effect>
+        </Circle>
+        <Circle styleClass="glow, glow-teal" centerX="120" centerY="680" radius="200">
+            <effect><GaussianBlur radius="63"/></effect>
+        </Circle>
+    </Pane>
+
+<BorderPane styleClass="main-pane">
+
+    <!-- ===== Top: title bar with actions, and message bar ===== -->
     <top>
-        <VBox>
-            <ToolBar>
+        <VBox spacing="10">
+            <HBox styleClass="glass-card, title-bar" spacing="10" alignment="CENTER_LEFT">
+                <VBox>
+                    <Label styleClass="app-title" text="Breast Cancer Screening"/>
+                    <Label styleClass="app-subtitle" text="Clinical review support"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
                 <Button fx:id="trainButton" text="Train new model…" onAction="#handleTrainNewModel"/>
-                <Separator orientation="VERTICAL"/>
                 <Button fx:id="uploadPatientFileButton" text="Upload patient file…"
                         onAction="#handleUploadPatientFile"/>
-            </ToolBar>
+            </HBox>
             <!-- Message bar: shows the current task (with a spinning indicator while it runs) or its outcome -->
             <HBox styleClass="message-bar" spacing="10" alignment="CENTER_LEFT">
                 <ProgressIndicator fx:id="busyIndicator" prefWidth="18" prefHeight="18"
@@ -50,12 +75,14 @@
                 <Label fx:id="messageLabel" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS"
                        text="Welcome. Train a new model or continue with the previous model to begin."/>
             </HBox>
+            <BorderPane.margin><Insets bottom="12"/></BorderPane.margin>
         </VBox>
     </top>
 
     <!-- ===== Left: new patient record form ===== -->
     <left>
-        <VBox styleClass="panel" spacing="8" prefWidth="390">
+        <VBox styleClass="glass-card" spacing="8" prefWidth="390">
+            <BorderPane.margin><Insets right="12"/></BorderPane.margin>
             <Label styleClass="section-title" text="New patient record"/>
             <Label styleClass="hint" wrapText="true"
                    text="Leave a value blank or &quot;(not provided)&quot; if it is unknown."/>
@@ -185,7 +212,8 @@
                 </GridPane>
             </ScrollPane>
             <HBox spacing="8">
-                <Button fx:id="classifyButton" text="Classify" defaultButton="true" onAction="#handleClassify"/>
+                <Button fx:id="classifyButton" text="Classify" defaultButton="true" styleClass="accent"
+                        onAction="#handleClassify"/>
                 <Button text="Clear" onAction="#handleClearForm"/>
             </HBox>
         </VBox>
@@ -193,31 +221,34 @@
 
     <!-- ===== Center: results, decision summary and similar cases ===== -->
     <center>
-        <SplitPane orientation="VERTICAL" dividerPositions="0.42">
-            <VBox styleClass="panel" spacing="8">
+        <SplitPane orientation="VERTICAL" dividerPositions="0.45" styleClass="glass-split">
+            <VBox styleClass="glass-card" spacing="8">
                 <Label styleClass="section-title" text="Classification results"/>
                 <TableView fx:id="resultsTable" VBox.vgrow="ALWAYS">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
                     <placeholder><Label text="No records classified yet."/></placeholder>
                     <columns>
                         <TableColumn fx:id="rowNumberColumn" text="#" prefWidth="45" sortable="false"/>
                         <TableColumn fx:id="patientIdColumn" text="Patient ID" prefWidth="90" sortable="false"/>
-                        <TableColumn fx:id="resultColumn" text="Result" prefWidth="420" sortable="false"/>
-                        <TableColumn fx:id="positiveVotesColumn" text="Positive votes" prefWidth="105" sortable="false"/>
-                        <TableColumn fx:id="negativeVotesColumn" text="Negative votes" prefWidth="105" sortable="false"/>
+                        <TableColumn fx:id="resultColumn" text="Result" prefWidth="320" sortable="false"/>
+                        <TableColumn fx:id="positiveVotesColumn" text="Positive votes" prefWidth="125" sortable="false"/>
+                        <TableColumn fx:id="negativeVotesColumn" text="Negative votes" prefWidth="125" sortable="false"/>
                     </columns>
                 </TableView>
             </VBox>
 
-            <TabPane tabClosingPolicy="UNAVAILABLE">
+            <VBox styleClass="glass-card">
+            <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="floating" VBox.vgrow="ALWAYS">
                 <Tab text="Decision summary">
-                    <VBox styleClass="panel" spacing="8">
+                    <VBox styleClass="tab-body" spacing="8">
                         <HBox spacing="8">
                             <Button fx:id="decisionSummaryButton" text="Decision summary"
                                     onAction="#handleDecisionSummary"/>
                         </HBox>
-                        <Label styleClass="hint" wrapText="true"
+                        <Label styleClass="hint" wrapText="true" minHeight="-Infinity"
                                text="Select a classified record above. The list shows the patient information the model checked most often, not the information that caused the result."/>
                         <TableView fx:id="summaryTable" VBox.vgrow="ALWAYS">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
                             <placeholder><Label text="No decision summary to show."/></placeholder>
                             <columns>
                                 <TableColumn fx:id="summaryRankColumn" text="Rank" prefWidth="50" sortable="false"/>
@@ -230,7 +261,7 @@
                 </Tab>
 
                 <Tab text="Similar cases">
-                    <VBox styleClass="panel" spacing="8">
+                    <VBox styleClass="tab-body" spacing="8">
                         <Label wrapText="true"
                                text="Comparison features (if none is selected, BMI is used):"/>
                         <FlowPane fx:id="comparisonFeaturePane" hgap="12" vgap="4"/>
@@ -240,6 +271,7 @@
                             <Label fx:id="featuresUsedLabel" styleClass="hint"/>
                         </HBox>
                         <TableView fx:id="similarCasesTable" VBox.vgrow="ALWAYS">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
                             <placeholder><Label text="No similar cases to show."/></placeholder>
                             <columns>
                                 <TableColumn fx:id="similarRankColumn" text="Rank" prefWidth="50" sortable="false"/>
@@ -252,6 +284,8 @@
                     </VBox>
                 </Tab>
             </TabPane>
+            </VBox>
         </SplitPane>
     </center>
 </BorderPane>
+</StackPane>

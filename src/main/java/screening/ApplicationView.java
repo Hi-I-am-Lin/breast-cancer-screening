@@ -17,6 +17,7 @@ import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TableCell;
@@ -102,7 +103,9 @@ public class ApplicationView {
         }
         // One check box per prediction feature, in the same order as the form.
         for (Node node : featureInputs()) {
-            comparisonFeaturePane.getChildren().add(new CheckBox(node.getId()));
+            CheckBox checkBox = new CheckBox(node.getId());
+            checkBox.setMnemonicParsing(false); // show the underscores in names such as Family_History
+            comparisonFeaturePane.getChildren().add(checkBox);
         }
         setUpResultsTable();
         setUpSummaryTable();
@@ -245,6 +248,7 @@ public class ApplicationView {
             dialog.setContentText("No saved model was found. Please train a new model.");
             dialog.getButtonTypes().setAll(trainButton);
         }
+        styleDialog(dialog, savedModelAvailable ? continueButton : trainButton);
 
         Optional<ButtonType> choice = dialog.showAndWait();
         if (choice.isPresent() && choice.get() == continueButton) {
@@ -459,6 +463,20 @@ public class ApplicationView {
     }
 
     // ----- Helpers -----
+
+    /**
+     * Gives a dialog the same light glass look as the main window and highlights its main button.
+     */
+    private static void styleDialog(Alert dialog, ButtonType mainButton) {
+        DialogPane pane = dialog.getDialogPane();
+        pane.getStylesheets().add(ApplicationView.class.getResource("styles.css").toExternalForm());
+        pane.getStyleClass().add("glass-dialog");
+        pane.setMinWidth(560);
+        Node button = pane.lookupButton(mainButton);
+        if (button != null) {
+            button.getStyleClass().add("accent");
+        }
+    }
 
     /**
      * Runs a long task on a background thread so the window stays responsive. While it runs, the
