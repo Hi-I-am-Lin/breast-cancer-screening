@@ -36,10 +36,20 @@ public class ApplicationController {
     }
 
     /**
-     * The user chose a training file (SR-F1-T).
+     * The user chose a training file (SR-F1-T, Figure C1). Trains the random forest and displays
+     * "Completed" with a short summary and the training time, or the reason training stopped.
+     * Training can take a few seconds, so the View calls this method off the user-interface thread.
      */
     public void uploadTrainingData(File trainingFile) {
-        view.displayMessage("Selected training file: " + trainingFile.getName()
-                + ". Training will be available in a later stage.");
+        long start = System.nanoTime();
+        try {
+            String summary = trainingDataset.train(trainingFile);
+            double seconds = (System.nanoTime() - start) / 1e9;
+            view.displayMessage(String.format("Completed. %s Training time: %.1f s.", summary, seconds));
+        } catch (IllegalArgumentException e) {
+            view.displayMessage(e.getMessage());
+        } catch (RuntimeException e) {
+            view.displayMessage("Training stopped because of an unexpected error: " + e);
+        }
     }
 }

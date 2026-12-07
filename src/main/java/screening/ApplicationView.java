@@ -7,6 +7,7 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
@@ -22,7 +23,7 @@ import javafx.stage.Window;
  * View component: captures user input and displays messages and results.
  * The layout is defined in main-view.fxml; this class is its FXML controller.
  *
- * Stage 1 implements the start-up choice, choosing a training file, and the message bar.
+ * Implemented so far: the start-up choice, training from a chosen file, and the message bar.
  * The other buttons show a placeholder message until their stage is implemented.
  */
 public class ApplicationView {
@@ -35,6 +36,7 @@ public class ApplicationView {
 
     private ApplicationController controller;
 
+    @FXML private Button trainButton;
     @FXML private Label messageLabel;
     @FXML private GridPane recordForm;
     @FXML private TextField patientIdField;
@@ -97,8 +99,22 @@ public class ApplicationView {
         controller.loadSavedModel();
     }
 
+    /**
+     * Submits a training file. Training runs on a background thread so that the window stays
+     * responsive; the Controller displays the outcome when it finishes.
+     */
     public void uploadTrainingData(File trainingFile) {
-        controller.uploadTrainingData(trainingFile);
+        trainButton.setDisable(true);
+        displayMessage("Training with " + trainingFile.getName() + "…");
+        Thread training = new Thread(() -> {
+            try {
+                controller.uploadTrainingData(trainingFile);
+            } finally {
+                Platform.runLater(() -> trainButton.setDisable(false));
+            }
+        }, "training");
+        training.setDaemon(true);
+        training.start();
     }
 
     /**
