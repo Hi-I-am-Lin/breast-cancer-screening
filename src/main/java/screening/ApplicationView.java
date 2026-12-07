@@ -46,6 +46,8 @@ public class ApplicationView {
     private static final String CONTINUE_WITH_PREVIOUS_MODEL = "Continue with previous model";
     private static final String TRAIN_NEW_MODEL = "Train new model";
 
+    /** Number of trees in the forest, shown in the decision summary ("68 of 99 trees"). */
+    private static final int TREE_COUNT = 99;
     private static final String POSITIVE_STYLE = "result-positive";
     private static final String ERROR_STYLE = "result-error";
 
@@ -154,7 +156,8 @@ public class ApplicationView {
                     ? feature.originalValue
                     : "missing (replaced with " + feature.replacementValue + ")");
         });
-        summaryCountColumn.setCellValueFactory(cell -> new SimpleStringProperty(String.valueOf(cell.getValue().treeCount)));
+        summaryCountColumn.setCellValueFactory(cell ->
+                new SimpleStringProperty(cell.getValue().treeCount + " of " + TREE_COUNT + " trees"));
     }
 
     /**

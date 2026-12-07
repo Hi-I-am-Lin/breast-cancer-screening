@@ -223,7 +223,7 @@
                                 <TableColumn fx:id="summaryRankColumn" text="Rank" prefWidth="50" sortable="false"/>
                                 <TableColumn fx:id="summaryFeatureColumn" text="Feature" prefWidth="190" sortable="false"/>
                                 <TableColumn fx:id="summaryValueColumn" text="Patient's value" prefWidth="260" sortable="false"/>
-                                <TableColumn fx:id="summaryCountColumn" text="Trees checking it (of 99)" prefWidth="180" sortable="false"/>
+                                <TableColumn fx:id="summaryCountColumn" text="Checked by" prefWidth="180" sortable="false"/>
                             </columns>
                         </TableView>
                     </VBox>
