@@ -19,8 +19,8 @@ import javafx.stage.Stage;
 public class MainApp extends Application {
 
     private static final String TITLE = "Breast Cancer Screening";
-    private static final double WIDTH = 1200;
-    private static final double HEIGHT = 750;
+    private static final double WIDTH = 1500;
+    private static final double HEIGHT = 850;
 
     /** The saved random forest model, in the folder the program is started from. */
     private static final Path MODEL_FILE = Path.of("model.dat");

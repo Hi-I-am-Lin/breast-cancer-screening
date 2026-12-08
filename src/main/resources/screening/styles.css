@@ -83,8 +83,29 @@
     -fx-padding: 0;
 }
 
+/*
+ * The divider between the two cards: the whole 20 px gap can be dragged, with a visible handle.
+ * In a vertical SplitPane, JavaFX takes the divider's thickness from its LEFT and RIGHT padding.
+ */
 .glass-split > .split-pane-divider {
-    -fx-padding: 0 0 12 0;   /* gap between the two cards */
+    -fx-padding: 0 10 0 10;
+    -fx-cursor: v-resize;
+}
+
+.glass-split > .split-pane-divider > .horizontal-grabber,
+.glass-split > .split-pane-divider > .vertical-grabber {
+    -fx-padding: 3 30 3 30;   /* a 60 x 6 pill */
+    -fx-background-color: rgba(60, 60, 67, 0.28);
+    -fx-background-radius: 3;
+    -fx-background-insets: 0;
+    -fx-shape: null;
+}
+
+.glass-split > .split-pane-divider:hover > .horizontal-grabber,
+.glass-split > .split-pane-divider:hover > .vertical-grabber,
+.glass-split > .split-pane-divider:pressed > .horizontal-grabber,
+.glass-split > .split-pane-divider:pressed > .vertical-grabber {
+    -fx-background-color: rgba(10, 132, 255, 0.75);
 }
 
 .form-scroll,

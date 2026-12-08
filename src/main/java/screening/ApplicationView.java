@@ -2,13 +2,19 @@ package screening;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
 import javafx.application.Platform;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
@@ -55,6 +61,10 @@ public class ApplicationView {
     private ApplicationController controller;
     /** The classification result the user selected for review, or null. */
     private PredictionResult selectedResult;
+    /** Classification results in their original order; the table shows a sortable view of this list. */
+    private final ObservableList<PredictionResult> results = FXCollections.observableArrayList();
+    /** Original position (1, 2, ...) of each result, shown in the # column even when the table is sorted. */
+    private final Map<PredictionResult, Integer> originalPosition = new IdentityHashMap<>();
 
     @FXML private Button trainButton;
     @FXML private Button uploadPatientFileButton;
@@ -62,7 +72,7 @@ public class ApplicationView {
     @FXML private TableView<PredictionResult> resultsTable;
     @FXML private TableColumn<PredictionResult, String> rowNumberColumn;
     @FXML private TableColumn<PredictionResult, String> patientIdColumn;
-    @FXML private TableColumn<PredictionResult, String> resultColumn;
+    @FXML private TableColumn<PredictionResult, PredictionResult> resultColumn;
     @FXML private TableColumn<PredictionResult, String> positiveVotesColumn;
     @FXML private TableColumn<PredictionResult, String> negativeVotesColumn;
     @FXML private TableView<CheckedFeature> summaryTable;
@@ -166,28 +176,34 @@ public class ApplicationView {
     /**
      * Shows each classification result in one row. "Further Medical Evaluation Recommended" rows
      * are highlighted and error rows are greyed out. Selecting a row selects that result.
+     *
+     * The rows are shown in their original order. Clicking the Result header sorts them by result
+     * (flagged records first, then unflagged, then errors); clicking again reverses the order, and
+     * a third click returns to the original order. The # column always shows the original position.
      */
     private void setUpResultsTable() {
-        rowNumberColumn.setCellFactory(column -> new TableCell<>() {
-            @Override
-            protected void updateItem(String item, boolean empty) {
-                super.updateItem(item, empty);
-                setText(empty ? null : String.valueOf(getIndex() + 1));
-            }
-        });
+        SortedList<PredictionResult> sortedResults = new SortedList<>(results);
+        sortedResults.comparatorProperty().bind(resultsTable.comparatorProperty());
+        resultsTable.setItems(sortedResults);
+
+        rowNumberColumn.setCellValueFactory(cell ->
+                new SimpleStringProperty(String.valueOf(originalPosition.get(cell.getValue()))));
         patientIdColumn.setCellValueFactory(cell -> {
             String id = cell.getValue().getRecord().getRecordId();
             return new SimpleStringProperty(id == null || id.isBlank() ? "—" : id);
         });
-        resultColumn.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getMessage()));
+        resultColumn.setCellValueFactory(cell -> new SimpleObjectProperty<>(cell.getValue()));
         resultColumn.setCellFactory(column -> new TableCell<>() {
             @Override
-            protected void updateItem(String item, boolean empty) {
+            protected void updateItem(PredictionResult item, boolean empty) {
                 super.updateItem(item, empty);
-                setText(empty ? null : item);
-                setTooltip(empty || item == null ? null : new Tooltip(item));
+                setText(empty || item == null ? null : item.getMessage());
+                setTooltip(empty || item == null ? null : new Tooltip(item.getMessage()));
             }
         });
+        resultColumn.setSortable(true);
+        resultColumn.setComparator(Comparator.comparingInt(ApplicationView::resultRank)
+                .thenComparingInt(originalPosition::get));
         positiveVotesColumn.setCellValueFactory(cell -> votes(cell.getValue(), OutcomeLabel.CANCER_POSITIVE));
         negativeVotesColumn.setCellValueFactory(cell -> votes(cell.getValue(), OutcomeLabel.CANCER_NEGATIVE));
 
@@ -207,6 +223,14 @@ public class ApplicationView {
         });
         resultsTable.getSelectionModel().selectedItemProperty()
                 .addListener((observable, previous, selected) -> selectResult(selected));
+    }
+
+    /** Sort rank of a result: flagged for further evaluation, then no cancer flag, then errors. */
+    private static int resultRank(PredictionResult result) {
+        if (!result.isValid()) {
+            return 2;
+        }
+        return result.getPredictedClass() == OutcomeLabel.CANCER_POSITIVE ? 0 : 1;
     }
 
     private static SimpleStringProperty votes(PredictionResult result, OutcomeLabel label) {
@@ -356,7 +380,8 @@ public class ApplicationView {
      */
     public void displayClassification(PredictionResult result) {
         runOnUiThread(() -> {
-            resultsTable.getItems().add(result);
+            originalPosition.put(result, results.size() + 1);
+            results.add(result);
             resultsTable.getSelectionModel().select(result);
             resultsTable.scrollTo(result);
         });
@@ -369,7 +394,11 @@ public class ApplicationView {
     public void displayBatchResults(List<PredictionResult> results) {
         runOnUiThread(() -> {
             resultsTable.getSelectionModel().clearSelection();
-            resultsTable.getItems().setAll(results);
+            originalPosition.clear();
+            for (int i = 0; i < results.size(); i++) {
+                originalPosition.put(results.get(i), i + 1);
+            }
+            this.results.setAll(results);
             resultsTable.scrollTo(0);
         });
     }
