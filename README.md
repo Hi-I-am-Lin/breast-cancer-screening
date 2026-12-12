@@ -17,7 +17,7 @@ Authors: Mingquan Lin, William Lin, Jackie Lin
 
 ## Requirements
 
-- **JDK 17 or later** (developed with JDK 20). Check with `java -version`.
+- **JDK 17 or later**. Check with `java -version`.
 - No other installation is needed. Maven, JavaFX and all libraries are downloaded automatically
   by the Maven Wrapper the first time you build (an internet connection is needed once).
 
