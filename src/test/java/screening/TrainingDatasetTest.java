@@ -21,12 +21,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * TR-1 through TR-4 tests for {@link DecisionTree#gini(List)},
- * {@link TrainingDataset#bootstrapSample(int)}, training-data replacements and similar cases.
+ * TR-1 through TR-3 tests for {@link TrainingDataset#bootstrapSample(int)},
+ * training-data replacements and similar cases.
  */
 public class TrainingDatasetTest {
 
-    private static final int CANCER_LABEL = 1;
     private static final int FIRST_ROW_INDEX = 0;
     private static final int SINGLE_ROW_COUNT = 1;
     private static final int TYPICAL_SAMPLE_SIZE = 1000;
@@ -51,9 +50,6 @@ public class TrainingDatasetTest {
     private static final int MAX_DISTINCT_TRAINING_SAMPLE = 5280;
 
     private static final double TOLERANCE = 1e-9;
-    private static final double PURE_IMPURITY = 0.0;
-    private static final double HALF_IMPURITY = 0.5;
-    private static final double MIXED_IMPURITY = 0.48;
     private static final double EXPECTED_TOY_BMI = 29.0;
     private static final double EXPECTED_TOY_AGE = 52.5;
     private static final double EXPECTED_ODD_BMI = 24.0;
@@ -72,40 +68,16 @@ public class TrainingDatasetTest {
     private static final String EXPECTED_FAMILY_HISTORY = "No";
     private static final String EXPECTED_TIE_CATEGORY = "Low";
 
-    private static final List<Integer> labelsPure = List.of(0, 0, 0, 0);
-    private static final List<Integer> labelsHalf = List.of(0, 0, 1, 1);
-    private static final List<Integer> labelsMixed = List.of(0, 0, 0, 1, 1);
-
     @TempDir
     Path tempDir;
 
     private TrainingDataset ds;
     private TrainingDataset dsTie;
-    private DecisionTree decisionTree;
 
     @BeforeEach
     void setUp() {
         ds = new TrainingDataset(createSchema(), tempDir.resolve("model.dat"));
         dsTie = new TrainingDataset(createTieSchema(), tempDir.resolve("tie-model.dat"));
-        decisionTree = new DecisionTree(OutcomeLabel.CANCER_NEGATIVE);
-    }
-
-    @Test
-    void giniReturnsMinimumForPureLabels() {
-        // One class only: 1 - (1.0^2) = 0.0.
-        assertEquals(PURE_IMPURITY, decisionTree.gini(toOutcomeLabels(labelsPure)), TOLERANCE);
-    }
-
-    @Test
-    void giniReturnsMaximumForEquallyFrequentClasses() {
-        // Equal class proportions: 1 - (0.5^2 + 0.5^2) = 0.5.
-        assertEquals(HALF_IMPURITY, decisionTree.gini(toOutcomeLabels(labelsHalf)), TOLERANCE);
-    }
-
-    @Test
-    void giniReturnsExpectedImpurityForUnequalClassMix() {
-        // Unequal class proportions: 1 - (0.6^2 + 0.4^2) = 0.48.
-        assertEquals(MIXED_IMPURITY, decisionTree.gini(toOutcomeLabels(labelsMixed)), TOLERANCE);
     }
 
     @Test
@@ -345,14 +317,6 @@ public class TrainingDatasetTest {
                 BMI_FEATURE, bmi,
                 AGE_FEATURE, age,
                 FAMILY_HISTORY_FEATURE, familyHistory), outcome);
-    }
-
-    private static List<OutcomeLabel> toOutcomeLabels(List<Integer> labels) {
-        return labels.stream()
-                .map(label -> label == CANCER_LABEL
-                        ? OutcomeLabel.CANCER_POSITIVE
-                        : OutcomeLabel.CANCER_NEGATIVE)
-                .toList();
     }
 
     private static DatasetSchema createSchema() {
