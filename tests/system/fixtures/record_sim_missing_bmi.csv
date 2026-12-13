@@ -1,0 +1,2 @@
+Patient_ID,Age,Gender,BMI,Family_History,Smoking,Alcohol_Consumption,Physical_Activity,Hormone_Therapy,Menopause_Status,Genetic_Mutation,Tumor_Size_cm,Lymph_Node_Involvement,Mammogram_Result,Blood_Pressure,Cholesterol,Diabetes,Exercise_Days_Per_Week,Breastfeeding_History,Annual_Income_USD
+109004,50,Female,,No,No,No,High,No,Pre,Negative,2.12,No,Suspicious,161,275,No,1,Yes,34819

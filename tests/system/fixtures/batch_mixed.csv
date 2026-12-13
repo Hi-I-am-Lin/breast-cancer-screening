@@ -1,0 +1,11 @@
+Patient_ID,Age,Gender,BMI,Family_History,Smoking,Alcohol_Consumption,Physical_Activity,Hormone_Therapy,Menopause_Status,Genetic_Mutation,Tumor_Size_cm,Lymph_Node_Involvement,Mammogram_Result,Blood_Pressure,Cholesterol,Diabetes,Exercise_Days_Per_Week,Breastfeeding_History,Annual_Income_USD
+100003,80,Female,20.7,No,No,No,High,No,Pre,Negative,2.12,No,Suspicious,161,275,No,1,Yes,34819
+100011,57,Female,27.0,No,No,No,Moderate,No,Post,Negative,2.71,No,Suspicious,113,173,Yes,2,No,64973
+100024,81,Female,abc,No,No,Yes,Low,Yes,Post,Negative,1.61,Yes,Normal,165,275,Yes,2,No,136745
+100031,22,Female,28.9,No,No,No,Low,No,Post,Negative,1.65,No,Normal,131,154,No,3,Not Applicable,141478
+100033,26,Female,23.1,No,No,Yes,High,Yes,Post,Negative,0.93,No,Normal,169,193,No,7,Yes,29828
+100037,23,Female,31.4,No,No,No,Low,No,Post,Positive,4.19,No,Normal,136,228,No,7,Not Applicable,46371
+100038,79,Female,abc,No,No,No,Moderate,No,Post,Negative,0.41,No,Normal,151,245,No,2,Not Applicable,91394
+100044,63,Female,30.9,No,No,No,High,No,Pre,Negative,5.65,No,Suspicious,96,198,Yes,7,No,125626
+100045,27,Male,26.0,Yes,No,No,Moderate,Yes,Post,Negative,3.0,Yes,Abnormal,110,262,No,3,No,42865
+100049,69,Female,25.9,Yes,No,No,Moderate,Yes,Pre,Negative,3.31,Yes,Abnormal,93,138,No,5,Yes,83176

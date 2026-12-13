@@ -1,0 +1,12 @@
+Patient_ID,Age,Gender,BMI,Family_History,Smoking,Alcohol_Consumption,Physical_Activity,Hormone_Therapy,Menopause_Status,Genetic_Mutation,Tumor_Size_cm,Lymph_Node_Involvement,Mammogram_Result,Biopsy_Result,Cancer_Stage,Cancer,Blood_Pressure,Cholesterol,Diabetes,Exercise_Days_Per_Week,Breastfeeding_History,Annual_Income_USD
+G01,50,Female,22,No,No,No,High,No,Pre,Negative,2.12,No,Suspicious,,,0,161,275,No,1,Yes,34819
+G02,50,Female,24,No,No,No,High,No,Pre,Negative,2.12,No,Suspicious,,,0,161,275,No,1,Yes,34819
+G03,50,Female,26,No,No,No,High,No,Pre,Negative,2.12,No,Suspicious,,,0,161,275,No,1,Yes,34819
+G04,50,Female,28,No,No,No,High,No,Pre,Negative,2.12,No,Suspicious,,,1,161,275,No,1,Yes,34819
+G05,50,Female,30,No,No,No,High,No,Pre,Negative,2.12,No,Suspicious,,,1,161,275,No,1,Yes,34819
+G06,50,Female,32,No,No,No,High,No,Pre,Negative,2.12,No,Suspicious,,,1,161,275,No,1,Yes,34819
+G07,50,Female,,No,No,No,High,No,Pre,Negative,2.12,No,Suspicious,,,1,161,275,No,1,Yes,34819
+G08,50,Female,,No,No,No,High,No,Pre,Negative,2.12,No,Suspicious,,,1,161,275,No,1,Yes,34819
+G09,50,Female,,No,No,No,High,No,Pre,Negative,2.12,No,Suspicious,,,1,161,275,No,1,Yes,34819
+G10,50,Female,25,No,No,No,High,No,Pre,Negative,2.12,No,Suspicious,,,,161,275,No,1,Yes,34819
+G11,50,Female,27,No,No,No,High,No,Pre,Negative,2.12,No,Suspicious,,,2,161,275,No,1,Yes,34819

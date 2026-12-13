@@ -1,0 +1,5 @@
+Patient_ID,Age,Gender,BMI,Family_History,Smoking,Alcohol_Consumption,Physical_Activity,Hormone_Therapy,Menopause_Status,Genetic_Mutation,Tumor_Size_cm,Lymph_Node_Involvement,Mammogram_Result,Biopsy_Result,Cancer_Stage,Cancer,Blood_Pressure,Cholesterol,Diabetes,Exercise_Days_Per_Week,Breastfeeding_History,Annual_Income_USD
+D1,,Female,22,No,No,No,High,No,Pre,Negative,2.12,No,Suspicious,,,0,161,275,No,1,Yes,34819
+D2,,Female,30,No,No,No,High,No,Pre,Negative,2.12,No,Suspicious,,,1,161,275,No,1,Yes,34819
+D3,40,Female,,No,No,No,High,No,Pre,Negative,2.12,No,Suspicious,,,0,161,275,No,1,Yes,34819
+D4,60,Female,,No,No,No,High,No,Pre,Negative,2.12,No,Suspicious,,,1,161,275,No,1,Yes,34819

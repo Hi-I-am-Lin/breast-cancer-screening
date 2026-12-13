@@ -1,0 +1,501 @@
+Patient_ID,Age,Gender,BMI,Family_History,Smoking,Alcohol_Consumption,Physical_Activity,Hormone_Therapy,Menopause_Status,Genetic_Mutation,Tumor_Size_cm,Lymph_Node_Involvement,Mammogram_Result,Blood_Pressure,Cholesterol,Diabetes,Exercise_Days_Per_Week,Breastfeeding_History,Annual_Income_USD
+100003,80,Female,20.7,No,No,No,High,No,Pre,Negative,2.12,No,Suspicious,161,275,No,1,Yes,34819
+100011,57,Female,27.0,No,No,No,Moderate,No,Post,Negative,2.71,No,Suspicious,113,173,Yes,2,No,64973
+100024,81,Female,19.3,No,No,Yes,Low,Yes,Post,Negative,1.61,Yes,Normal,165,275,Yes,2,No,136745
+100031,22,Female,28.9,No,No,No,Low,No,Post,Negative,1.65,No,Normal,131,154,No,3,Not Applicable,141478
+100033,26,Female,23.1,No,No,Yes,High,Yes,Post,Negative,0.93,No,Normal,169,193,No,7,Yes,29828
+100037,23,Female,31.4,No,No,No,Low,No,Post,Positive,4.19,No,Normal,136,228,No,7,Not Applicable,46371
+100038,79,Female,31.1,No,No,No,Moderate,No,Post,Negative,0.41,No,Normal,151,245,No,2,Not Applicable,91394
+100044,63,Female,30.9,No,No,No,High,No,Pre,Negative,5.65,No,Suspicious,96,198,Yes,7,No,125626
+100045,27,Male,26.0,Yes,No,No,Moderate,Yes,Post,Negative,3.0,Yes,Abnormal,110,262,No,3,No,42865
+100049,69,Female,25.9,Yes,No,No,Moderate,Yes,Pre,Negative,3.31,Yes,Abnormal,93,138,No,5,Yes,83176
+100054,23,Female,31.0,Yes,No,Yes,Low,No,Pre,Negative,0.41,Yes,Normal,179,259,No,7,Yes,76700
+100059,53,Female,29.1,No,No,No,High,No,Post,Negative,2.28,No,Normal,160,273,No,2,Yes,142377
+100064,81,Female,31.1,Yes,Yes,Yes,High,No,Pre,Negative,2.46,No,Normal,167,272,No,4,Not Applicable,15843
+100065,59,Female,30.2,No,Yes,No,High,No,Post,Negative,3.05,Yes,Normal,170,212,No,6,No,64145
+100066,72,Female,28.0,No,Yes,No,Low,No,Post,Negative,6.53,No,Normal,125,201,No,5,No,41216
+100069,79,Female,18.8,Yes,No,Yes,Low,No,Post,Negative,4.48,No,Abnormal,91,156,No,0,No,123805
+100077,27,Male,23.9,No,No,Yes,High,No,Post,Negative,5.5,Yes,Abnormal,133,235,No,2,Yes,16604
+100078,82,Female,26.0,Yes,Yes,Yes,Low,No,Pre,Negative,4.18,Yes,Normal,123,222,No,6,Yes,57229
+100086,47,Female,18.7,Yes,No,No,High,No,Post,Negative,0.84,No,Abnormal,176,232,No,7,No,136074
+100090,52,Female,27.5,No,No,No,Moderate,No,Post,Negative,0.2,No,Normal,169,253,Yes,6,Yes,99763
+100094,56,Female,30.5,No,No,No,High,Yes,Pre,Negative,3.11,No,Normal,115,140,No,7,Not Applicable,71852
+100098,66,Female,22.6,Yes,No,No,High,No,Post,Negative,4.54,Yes,Suspicious,118,284,Yes,7,Not Applicable,54818
+100101,24,Female,28.6,No,No,No,High,Yes,Pre,Positive,1.48,No,Normal,154,257,No,3,Yes,98262
+100106,61,Female,28.3,Yes,No,No,Moderate,No,Post,Negative,1.39,No,Abnormal,90,267,No,2,Yes,80657
+100109,71,Male,34.3,No,Yes,Yes,Low,No,Post,Negative,0.69,No,Normal,152,199,Yes,4,Yes,67143
+100110,23,Female,14.9,No,No,Yes,Low,Yes,Post,Positive,1.76,No,Normal,100,233,No,6,Yes,25076
+100126,47,Female,32.3,Yes,Yes,Yes,Moderate,No,Post,Positive,4.17,No,Normal,112,166,No,3,No,111350
+100129,81,Female,28.6,Yes,No,No,Moderate,No,Post,Negative,2.23,No,Normal,126,172,No,4,Yes,91594
+100131,20,Female,25.6,Yes,No,No,High,No,Post,Negative,1.38,No,Normal,175,230,No,4,Yes,91092
+100144,71,Female,29.7,No,No,Yes,Low,No,Pre,Negative,1.96,Yes,Normal,168,281,No,7,Not Applicable,64326
+100147,71,Female,31.2,No,Yes,Yes,Moderate,No,Post,Negative,5.49,No,Normal,131,151,No,6,Yes,95865
+100155,21,Female,26.0,No,No,No,High,Yes,Pre,Negative,2.02,No,Suspicious,132,159,No,5,Yes,76891
+100160,72,Female,20.5,No,No,Yes,High,No,Post,Negative,1.86,No,Normal,160,186,No,1,No,16096
+100162,51,Female,21.2,Yes,Yes,Yes,Low,No,Post,Negative,3.22,No,Suspicious,175,138,No,2,Yes,69155
+100172,22,Male,36.1,Yes,No,No,Moderate,No,Post,Negative,5.19,No,Normal,133,163,No,4,Not Applicable,84756
+100173,39,Female,22.3,No,No,No,High,Yes,Post,Negative,2.5,No,Abnormal,173,250,Yes,4,Yes,43293
+100178,39,Female,24.4,No,No,No,Low,No,Post,Negative,2.6,Yes,Normal,151,135,No,2,Yes,25104
+100179,71,Female,23.9,No,No,No,Moderate,No,Post,Positive,3.74,No,Normal,90,238,No,4,No,40966
+100181,59,Female,28.5,No,No,No,Moderate,No,Post,Negative,0.93,No,Normal,151,161,Yes,6,Yes,32822
+100186,69,Female,31.5,Yes,No,Yes,High,No,Pre,Positive,3.6,No,Normal,116,207,No,3,No,103297
+100190,26,Female,30.7,Yes,No,No,High,Yes,Post,Negative,1.72,No,Normal,140,144,Yes,1,Yes,17576
+100194,20,Female,33.7,No,Yes,No,Low,Yes,Post,Negative,2.48,No,Normal,148,227,Yes,1,Yes,87248
+100196,31,Female,24.8,No,Yes,No,Moderate,No,Pre,Negative,0.34,No,Suspicious,177,155,No,6,Not Applicable,42083
+100198,51,Female,35.5,No,Yes,No,Low,No,Pre,Negative,2.97,No,Normal,151,254,No,2,No,129265
+100199,28,Female,34.1,No,No,Yes,Moderate,No,Post,Negative,2.48,No,Abnormal,147,202,No,3,Not Applicable,20751
+100201,67,Female,19.3,No,Yes,No,Moderate,Yes,Post,Negative,3.74,No,Suspicious,101,182,No,7,No,86150
+100212,73,Female,26.9,Yes,Yes,No,Moderate,No,Pre,Negative,0.85,No,Normal,90,153,No,0,Not Applicable,117202
+100220,67,Female,27.6,Yes,No,No,Low,No,Post,Positive,3.82,No,Normal,121,197,Yes,4,Yes,107504
+100225,52,Male,30.9,No,No,No,Moderate,No,Pre,Negative,1.23,No,Abnormal,106,203,No,5,Yes,32048
+100230,57,Female,34.8,No,Yes,No,Low,No,Pre,Negative,4.62,No,Normal,175,218,Yes,2,Yes,17632
+100237,49,Female,29.1,No,Yes,No,Moderate,No,Pre,Negative,3.77,No,Normal,92,232,No,5,Yes,49775
+100238,47,Female,31.6,No,No,No,Moderate,No,Pre,Negative,1.0,No,Suspicious,109,260,No,3,No,77240
+100240,80,Female,26.7,No,No,No,Moderate,No,Pre,Negative,1.12,Yes,Normal,125,294,Yes,0,Yes,49429
+100242,38,Female,32.8,No,No,Yes,Moderate,Yes,Post,Negative,0.72,No,Normal,179,144,No,3,Yes,85954
+100247,36,Female,23.3,No,No,No,Moderate,No,Post,Negative,0.12,No,Normal,141,185,No,2,No,50783
+100249,49,Female,33.2,No,Yes,No,Low,No,Pre,Negative,2.38,Yes,Abnormal,129,267,No,5,No,98349
+100254,65,Female,22.8,No,No,No,Moderate,No,Pre,Negative,3.67,No,Suspicious,146,159,No,1,Not Applicable,98987
+100255,72,Female,26.2,No,No,No,Low,Yes,Pre,Negative,2.47,No,Abnormal,178,134,No,2,Yes,106990
+100261,44,Female,26.4,No,No,Yes,High,No,Pre,Negative,1.88,No,Normal,105,169,No,0,Not Applicable,92988
+100263,77,Female,29.4,No,Yes,No,High,No,Post,Positive,4.81,No,Suspicious,149,167,No,5,No,85913
+100266,51,Female,24.3,Yes,No,Yes,High,No,Post,Negative,3.82,Yes,Normal,137,156,No,7,Yes,94792
+100271,36,Female,30.2,No,No,No,Low,No,Post,Positive,4.61,No,Suspicious,98,176,Yes,2,No,92335
+100274,62,Female,20.0,No,No,Yes,Low,No,Post,Positive,2.57,No,Normal,169,142,No,2,No,36720
+100282,32,Female,20.1,No,No,No,Moderate,Yes,Pre,Negative,1.76,No,Suspicious,161,202,No,2,No,141997
+100291,35,Female,25.4,No,No,Yes,Moderate,No,Post,Positive,0.15,No,Normal,143,253,No,5,Yes,36585
+100296,70,Male,29.1,Yes,No,Yes,Low,No,Post,Negative,3.86,No,Abnormal,122,189,No,0,Not Applicable,46983
+100300,81,Female,22.7,No,No,Yes,Moderate,No,Pre,Negative,3.33,No,Normal,110,272,No,4,Yes,36118
+100301,41,Female,34.3,No,No,No,Moderate,No,Post,Negative,2.76,Yes,Normal,137,131,No,6,No,94284
+100302,77,Female,32.5,No,No,No,Low,No,Post,Negative,2.62,No,Normal,109,153,No,7,No,101609
+100304,68,Female,33.6,No,No,No,High,No,Post,Negative,3.83,No,Normal,96,229,No,7,No,91479
+100308,73,Female,26.2,Yes,No,No,Low,Yes,Pre,Negative,5.15,No,Normal,137,294,No,0,No,89010
+100316,74,Female,24.1,No,Yes,Yes,Moderate,Yes,Pre,Negative,2.61,Yes,Suspicious,143,130,No,7,Yes,60694
+100318,71,Female,24.9,No,No,No,High,Yes,Pre,Negative,0.27,No,Abnormal,116,239,No,2,Yes,120593
+100321,49,Female,33.5,Yes,No,Yes,High,Yes,Post,Negative,0.53,No,Abnormal,119,191,No,4,Not Applicable,20036
+100324,82,Male,31.4,Yes,No,No,High,No,Pre,Negative,3.03,No,Normal,158,185,No,5,No,112193
+100328,81,Female,25.2,No,Yes,Yes,Low,Yes,Pre,Negative,2.52,No,Normal,93,138,No,0,Yes,103953
+100329,42,Female,27.3,No,Yes,Yes,Moderate,No,Pre,Negative,1.2,No,Normal,124,268,No,0,Not Applicable,117646
+100330,28,Female,23.6,No,No,No,Moderate,Yes,Post,Negative,1.21,No,Suspicious,153,199,Yes,7,No,52822
+100333,77,Female,23.6,No,No,No,Moderate,No,Pre,Negative,2.21,No,Normal,133,185,No,6,Yes,57786
+100337,20,Female,29.3,No,Yes,No,High,No,Post,Negative,1.16,No,Normal,126,243,No,7,No,68371
+100343,45,Female,32.0,No,No,No,Moderate,No,Post,Positive,0.63,Yes,Normal,174,193,No,4,Yes,133489
+100344,35,Female,25.3,Yes,Yes,No,High,No,Pre,Negative,3.63,No,Normal,121,299,No,5,Yes,66807
+100347,48,Female,23.9,No,No,Yes,High,Yes,Pre,Negative,1.15,Yes,Normal,156,287,Yes,4,Not Applicable,57440
+100349,81,Female,24.0,No,No,Yes,Low,Yes,Post,Negative,0.03,No,Normal,114,189,No,3,No,79624
+100350,35,Female,27.8,No,No,Yes,Moderate,No,Post,Negative,2.99,No,Normal,143,270,No,3,No,44396
+100351,67,Female,27.5,No,No,No,High,No,Pre,Positive,0.32,No,Normal,147,130,No,5,No,130333
+100357,71,Female,28.0,No,No,Yes,Moderate,No,Pre,Positive,0.09,No,Normal,175,188,No,7,Yes,59664
+100359,38,Female,24.7,No,No,No,Moderate,No,Post,Negative,1.72,Yes,Suspicious,155,230,No,7,Yes,60384
+100377,84,Female,27.4,No,No,Yes,High,No,Pre,Negative,2.05,No,Normal,146,276,Yes,1,Yes,42141
+100380,62,Female,29.8,No,Yes,No,Low,No,Post,Negative,4.88,No,Normal,109,131,No,7,Yes,35005
+100384,31,Female,27.6,Yes,No,Yes,Low,Yes,Pre,Negative,0.74,No,Normal,103,293,No,6,Not Applicable,94331
+100393,48,Female,24.8,No,No,Yes,Low,No,Pre,Negative,0.11,No,Normal,140,179,No,1,Yes,115155
+100396,55,Female,22.7,No,No,No,Low,Yes,Post,Positive,2.5,No,Suspicious,152,299,Yes,6,No,43586
+100398,43,Female,29.1,Yes,No,No,Moderate,Yes,Post,Negative,0.92,No,Normal,111,290,No,0,Yes,77126
+100399,83,Female,23.7,No,Yes,No,Moderate,No,Pre,Negative,0.22,No,Normal,147,209,No,4,Not Applicable,69029
+100405,56,Female,25.9,No,No,No,Moderate,No,Post,Negative,1.82,No,Abnormal,159,209,No,6,Yes,123872
+100406,31,Female,28.8,No,No,Yes,High,Yes,Post,Negative,2.81,No,Abnormal,104,223,Yes,0,Yes,129402
+100409,42,Female,29.4,No,Yes,No,High,No,Pre,Positive,3.56,Yes,Suspicious,97,217,Yes,7,No,99445
+100411,36,Female,21.0,No,No,Yes,Low,No,Pre,Negative,0.34,No,Suspicious,149,255,Yes,0,No,134705
+100413,32,Female,32.5,No,No,No,Moderate,Yes,Post,Negative,0.52,No,Normal,157,190,No,4,Not Applicable,15259
+100419,38,Female,27.2,Yes,No,No,Moderate,No,Pre,Positive,6.69,No,Normal,105,190,No,2,Yes,105771
+100423,35,Female,18.1,Yes,Yes,No,Low,No,Post,Negative,0.62,No,Normal,106,288,No,5,No,130048
+100434,77,Female,32.5,No,No,No,Low,Yes,Post,Positive,3.17,No,Normal,90,241,No,7,Yes,109782
+100437,24,Female,26.4,No,Yes,No,Low,Yes,Post,Negative,2.25,No,Normal,123,248,Yes,6,Yes,75849
+100447,61,Female,25.0,No,No,Yes,Moderate,No,Post,Negative,4.8,No,Suspicious,156,244,No,0,Yes,118064
+100449,69,Female,28.2,No,No,No,Moderate,No,Post,Positive,1.44,No,Normal,115,166,No,5,Not Applicable,103523
+100457,36,Male,30.5,Yes,Yes,No,High,No,Post,Negative,5.58,No,Abnormal,136,250,No,3,Not Applicable,38769
+100462,38,Female,26.3,Yes,Yes,No,Moderate,No,Pre,Positive,2.8,No,Normal,179,279,No,4,Not Applicable,16194
+100463,80,Female,32.2,No,No,No,Low,No,Pre,Positive,0.09,No,Suspicious,179,248,No,2,No,44533
+100473,58,Female,34.6,No,No,No,Low,No,Post,Negative,5.5,No,Normal,99,295,No,3,No,117284
+100475,22,Female,20.6,No,Yes,No,Moderate,No,Post,Negative,3.66,Yes,Normal,147,266,No,6,Yes,59778
+100482,25,Female,24.2,No,No,No,Moderate,No,Pre,Negative,0.46,No,Normal,91,300,Yes,5,Not Applicable,72063
+100483,77,Female,23.0,No,No,No,Low,No,Post,Negative,0.0,Yes,Suspicious,121,255,Yes,7,Yes,40772
+100484,63,Female,19.4,No,No,Yes,Low,No,Pre,Negative,1.09,No,Normal,180,299,No,1,Yes,113290
+100486,51,Female,32.7,No,Yes,Yes,High,Yes,Pre,Negative,4.96,Yes,Normal,113,210,No,1,No,123754
+100487,64,Female,30.5,No,Yes,No,High,No,Post,Positive,2.98,No,Normal,101,287,No,5,Yes,79181
+100490,40,Female,40.3,No,No,No,Moderate,No,Post,Negative,2.16,Yes,Abnormal,122,136,No,3,Yes,26670
+100494,76,Female,31.9,No,No,No,Low,No,Pre,Positive,3.84,No,Normal,132,215,No,7,No,94967
+100502,73,Female,30.0,No,No,Yes,High,No,Post,Negative,1.62,Yes,Normal,133,140,No,6,Yes,123909
+100510,27,Female,33.7,No,No,Yes,Moderate,No,Post,Negative,3.29,No,Normal,170,236,No,4,No,78215
+100516,47,Male,15.0,No,No,Yes,Moderate,No,Post,Negative,2.09,Yes,Normal,123,178,No,3,Yes,138499
+100528,66,Female,24.2,Yes,No,No,High,No,Pre,Negative,2.56,Yes,Normal,113,187,No,4,Yes,90705
+100529,44,Female,28.6,No,Yes,No,Moderate,No,Post,Negative,2.54,No,Normal,153,186,No,0,Not Applicable,126270
+100537,68,Female,21.9,No,No,No,Moderate,No,Pre,Negative,4.7,No,Normal,101,150,No,3,Yes,146806
+100551,72,Female,14.8,No,No,No,Low,No,Pre,Negative,4.54,No,Normal,138,180,Yes,4,No,83500
+100558,64,Female,24.5,No,No,Yes,High,No,Pre,Negative,0.4,No,Normal,117,147,No,5,Not Applicable,103013
+100559,23,Female,32.1,No,No,Yes,Low,No,Pre,Negative,3.67,Yes,Normal,167,258,No,7,Yes,92484
+100560,81,Female,34.3,Yes,No,No,High,No,Pre,Negative,4.24,No,Normal,141,164,No,1,Not Applicable,132685
+100562,51,Female,23.3,No,No,No,Moderate,No,Post,Negative,1.14,No,Normal,105,188,No,0,Not Applicable,38854
+100566,53,Female,28.6,No,Yes,Yes,High,No,Post,Negative,1.23,Yes,Normal,141,166,No,2,Yes,16455
+100567,73,Female,30.0,No,Yes,No,Moderate,No,Pre,Negative,0.28,No,Abnormal,174,158,No,7,No,73332
+100568,22,Male,29.5,No,No,No,Moderate,No,Post,Positive,1.84,Yes,Abnormal,142,218,No,3,Not Applicable,28682
+100570,31,Female,26.9,No,No,No,High,Yes,Pre,Negative,3.3,No,Normal,105,229,Yes,1,Yes,140362
+100576,66,Female,27.9,No,No,Yes,Moderate,Yes,Pre,Negative,3.14,No,Suspicious,128,279,No,6,Yes,142340
+100579,70,Female,27.3,No,No,No,High,No,Post,Negative,2.5,No,Abnormal,124,280,No,0,Yes,96454
+100585,70,Female,24.3,No,No,Yes,Low,Yes,Post,Negative,1.24,No,Normal,163,167,Yes,4,No,120892
+100588,57,Female,33.3,Yes,No,No,Low,No,Post,Negative,0.99,Yes,Normal,96,158,No,5,Yes,20045
+100589,49,Female,24.8,No,No,Yes,High,No,Pre,Negative,3.73,Yes,Abnormal,135,189,No,3,Not Applicable,48615
+100595,75,Female,29.2,Yes,No,Yes,Low,No,Pre,Negative,3.63,No,Normal,116,252,No,3,No,29113
+100599,25,Female,21.6,No,Yes,Yes,Low,No,Post,Negative,1.69,No,Suspicious,126,226,No,4,No,66854
+100601,62,Female,32.1,No,No,No,Moderate,No,Pre,Negative,1.52,No,Suspicious,172,269,No,1,Yes,139326
+100610,46,Female,29.5,Yes,No,No,High,No,Post,Negative,0.86,No,Normal,125,288,Yes,6,Yes,102041
+100614,70,Female,20.3,No,No,Yes,Moderate,No,Pre,Negative,1.23,Yes,Suspicious,150,175,No,5,Yes,110653
+100629,46,Female,27.3,No,No,No,Moderate,No,Pre,Negative,5.0,No,Abnormal,128,198,No,2,Yes,47212
+100636,45,Female,33.3,Yes,No,No,Moderate,No,Post,Negative,3.86,No,Abnormal,145,159,No,3,Yes,57291
+100638,20,Female,27.0,Yes,No,No,Low,No,Pre,Negative,3.65,No,Suspicious,127,225,No,2,Yes,114156
+100641,66,Female,25.4,No,No,No,High,No,Pre,Positive,3.65,No,Normal,133,136,No,6,Not Applicable,104157
+100648,78,Female,31.2,No,No,No,High,No,Post,Negative,1.46,No,Normal,169,250,No,3,No,79402
+100662,44,Female,26.3,No,No,Yes,High,Yes,Pre,Negative,0.01,No,Normal,143,216,No,0,Yes,40927
+100663,36,Female,26.2,No,No,No,Moderate,No,Pre,Negative,1.53,Yes,Suspicious,92,211,No,7,Not Applicable,28514
+100666,29,Female,33.8,No,Yes,No,Low,No,Post,Positive,1.35,No,Suspicious,146,171,No,0,Yes,59398
+100669,27,Female,30.0,Yes,No,No,Moderate,No,Post,Negative,2.43,No,Suspicious,163,202,No,1,Yes,67601
+100681,72,Male,23.9,Yes,Yes,Yes,High,No,Pre,Negative,2.68,Yes,Normal,139,241,No,0,No,107272
+100687,43,Female,25.3,No,No,Yes,Moderate,No,Pre,Negative,2.03,No,Normal,106,279,No,1,No,55642
+100691,50,Female,24.6,No,No,No,Low,No,Pre,Positive,3.18,Yes,Suspicious,166,296,No,0,Yes,66414
+100695,25,Female,32.7,No,Yes,No,High,Yes,Pre,Positive,3.26,No,Suspicious,124,138,No,7,Yes,104875
+100697,25,Female,31.2,No,Yes,Yes,Low,No,Post,Negative,4.45,No,Normal,171,131,No,6,No,50048
+100715,57,Female,22.8,No,No,No,High,Yes,Pre,Negative,3.96,No,Normal,175,133,No,7,No,18379
+100726,63,Male,29.4,Yes,No,No,High,No,Post,Negative,4.47,No,Abnormal,158,140,Yes,7,Yes,128002
+100728,32,Female,27.0,No,Yes,No,Low,No,Post,Negative,4.37,No,Abnormal,92,201,No,0,Yes,36787
+100729,59,Female,12.0,No,No,No,Low,No,Post,Negative,2.42,No,Normal,142,161,No,2,No,143324
+100730,21,Female,29.7,No,Yes,No,Moderate,No,Post,Positive,2.47,No,Abnormal,112,186,No,1,No,63793
+100732,82,Female,24.3,No,No,Yes,High,No,Post,Negative,2.55,No,Normal,126,215,No,7,Yes,70766
+100746,20,Female,29.3,Yes,No,No,Moderate,No,Pre,Negative,4.06,No,Normal,154,226,No,7,Yes,85664
+100754,79,Female,23.1,Yes,No,No,Low,No,Post,Positive,3.26,No,Normal,92,174,No,4,Not Applicable,95129
+100761,23,Female,35.0,No,No,Yes,Low,No,Post,Negative,4.78,No,Normal,106,135,No,3,No,39594
+100762,61,Female,25.2,No,No,No,Low,No,Post,Negative,1.07,No,Suspicious,136,170,No,2,No,26793
+100767,51,Female,23.9,No,Yes,No,Moderate,No,Post,Negative,3.77,No,Normal,155,194,No,5,No,18827
+100778,70,Female,19.0,No,No,No,Moderate,Yes,Post,Negative,2.58,No,Abnormal,140,240,Yes,0,No,57890
+100783,83,Female,22.7,Yes,No,Yes,Moderate,No,Pre,Negative,4.37,No,Abnormal,168,167,No,0,Yes,139412
+100797,57,Female,19.3,No,Yes,No,Low,No,Pre,Positive,2.66,No,Normal,158,205,No,7,No,68202
+100809,64,Female,24.9,No,Yes,Yes,Moderate,No,Pre,Negative,0.54,No,Abnormal,105,250,No,2,Not Applicable,84604
+100814,45,Female,26.6,No,No,No,High,No,Post,Negative,3.58,No,Normal,114,220,Yes,4,Yes,107215
+100816,46,Female,31.3,No,Yes,Yes,Moderate,No,Pre,Negative,4.07,No,Suspicious,156,146,No,7,Not Applicable,72283
+100822,66,Female,27.5,No,No,No,Moderate,No,Pre,Positive,3.69,Yes,Suspicious,108,152,Yes,1,No,139960
+100825,32,Female,29.2,No,Yes,No,High,Yes,Pre,Negative,0.49,Yes,Suspicious,171,284,Yes,1,Yes,39459
+100831,50,Female,32.9,No,No,Yes,High,No,Pre,Positive,1.96,No,Suspicious,90,227,Yes,0,No,149037
+100837,30,Male,32.2,Yes,No,No,Moderate,No,Post,Negative,0.98,Yes,Abnormal,138,178,No,6,Yes,98260
+100841,40,Female,26.3,No,No,No,Low,No,Post,Negative,3.5,Yes,Suspicious,116,215,No,0,Yes,64941
+100853,72,Female,23.2,No,Yes,No,Moderate,No,Pre,Negative,2.44,No,Suspicious,90,136,No,7,No,59889
+100854,28,Female,35.7,Yes,No,No,Moderate,Yes,Post,Negative,6.58,Yes,Normal,97,198,No,5,Yes,130990
+100863,21,Female,22.3,Yes,No,Yes,Low,Yes,Post,Negative,5.19,No,Normal,176,139,No,1,No,61716
+100866,36,Female,26.0,No,No,Yes,Low,No,Post,Negative,1.4,Yes,Normal,91,206,No,7,Yes,66269
+100877,82,Female,30.2,Yes,No,No,High,No,Pre,Positive,3.74,No,Normal,153,226,Yes,1,No,137214
+100889,70,Female,30.6,Yes,No,Yes,Low,No,Pre,Negative,2.5,No,Normal,102,211,No,7,Yes,29963
+100893,49,Female,37.4,No,No,No,Moderate,No,Post,Negative,1.82,No,Normal,99,169,No,5,Yes,76790
+100898,35,Female,30.7,No,No,Yes,Low,No,Post,Positive,4.67,No,Abnormal,97,132,No,3,Not Applicable,131167
+100901,37,Female,23.4,Yes,No,No,Moderate,Yes,Post,Negative,2.46,No,Normal,131,272,No,1,No,41496
+100919,26,Female,24.9,No,No,No,Low,Yes,Post,Negative,2.31,No,Normal,151,224,No,4,Yes,56838
+100925,70,Female,29.9,Yes,No,No,Moderate,Yes,Post,Negative,2.17,Yes,Normal,120,183,Yes,4,No,88582
+100933,73,Female,23.6,No,No,Yes,Moderate,No,Post,Negative,3.79,No,Suspicious,93,238,No,4,Not Applicable,66119
+100936,67,Female,29.1,No,No,No,Low,Yes,Post,Negative,1.04,No,Normal,140,253,Yes,6,No,79652
+100937,26,Female,27.9,No,No,Yes,Moderate,No,Pre,Positive,1.12,Yes,Normal,151,148,No,2,No,83664
+100951,21,Female,29.9,No,No,Yes,High,No,Pre,Negative,4.81,Yes,Normal,108,204,No,6,Yes,20530
+100966,44,Female,27.3,No,No,Yes,High,No,Post,Positive,2.5,No,Suspicious,95,173,Yes,5,No,71662
+100973,37,Female,33.2,No,Yes,Yes,Moderate,No,Post,Negative,2.63,No,Suspicious,91,195,No,2,No,64512
+100974,61,Male,19.5,Yes,Yes,No,High,No,Post,Negative,3.11,No,Normal,102,171,No,3,No,43669
+100979,56,Female,22.6,No,No,No,Moderate,No,Post,Negative,6.2,No,Normal,152,167,Yes,6,No,102705
+101006,30,Female,27.6,No,No,No,Low,Yes,Post,Negative,2.22,No,Normal,100,177,Yes,7,Yes,146994
+101009,58,Female,21.4,No,No,No,Moderate,No,Pre,Negative,3.83,No,Normal,119,230,No,4,Not Applicable,35343
+101010,73,Female,27.4,No,Yes,No,Moderate,No,Pre,Negative,2.15,No,Normal,124,200,No,2,No,16490
+101027,58,Female,26.8,No,No,No,Low,No,Post,Negative,2.99,No,Normal,121,276,No,0,Yes,98537
+101028,54,Female,25.7,No,No,No,High,Yes,Post,Negative,3.53,No,Normal,140,254,No,3,Yes,60101
+101041,66,Female,22.2,Yes,No,Yes,Low,No,Pre,Negative,0.22,No,Normal,159,206,No,0,Yes,44658
+101043,81,Female,37.9,No,No,Yes,High,No,Post,Negative,5.46,No,Normal,156,198,No,4,Not Applicable,42948
+101052,66,Female,25.5,Yes,Yes,Yes,Moderate,No,Pre,Negative,1.51,No,Suspicious,116,228,No,2,Yes,117209
+101055,35,Female,22.5,Yes,No,Yes,High,Yes,Post,Negative,1.12,No,Normal,127,244,No,5,Yes,133307
+101056,36,Female,27.9,No,Yes,Yes,Moderate,No,Post,Negative,2.26,No,Suspicious,146,189,No,7,Not Applicable,51018
+101060,33,Female,24.9,No,No,Yes,Moderate,Yes,Pre,Negative,2.82,No,Normal,157,230,No,4,Not Applicable,26927
+101065,58,Female,26.2,No,Yes,Yes,Moderate,Yes,Pre,Positive,0.69,No,Normal,163,296,No,1,No,149377
+101077,59,Female,20.8,Yes,No,Yes,Moderate,Yes,Post,Negative,2.96,No,Suspicious,118,190,Yes,3,No,50629
+101080,34,Female,24.5,No,No,No,High,No,Post,Positive,1.74,No,Normal,165,197,No,2,No,110344
+101081,23,Female,23.4,No,No,No,Moderate,No,Pre,Negative,2.45,No,Suspicious,134,154,No,3,No,73918
+101083,32,Female,26.7,No,No,Yes,Low,No,Post,Negative,1.26,Yes,Normal,116,213,Yes,3,No,30430
+101089,53,Female,28.5,No,No,Yes,High,Yes,Pre,Positive,2.42,No,Normal,158,215,No,1,Yes,69455
+101095,58,Female,21.9,No,No,Yes,Low,No,Pre,Negative,3.31,No,Abnormal,161,191,No,5,No,130184
+101097,48,Female,26.7,Yes,Yes,Yes,High,No,Pre,Negative,0.13,No,Normal,136,142,Yes,6,Not Applicable,18219
+101101,35,Female,28.1,Yes,No,Yes,Moderate,Yes,Pre,Negative,3.11,No,Normal,179,240,No,3,Yes,43288
+101108,68,Female,25.4,Yes,Yes,No,Low,No,Post,Negative,1.39,No,Normal,165,293,No,3,Yes,44610
+101110,64,Female,17.1,No,No,No,Moderate,No,Post,Positive,2.54,No,Normal,94,171,No,6,Not Applicable,118253
+101116,44,Female,28.1,No,No,Yes,Moderate,No,Pre,Negative,3.71,No,Normal,118,241,No,3,No,133276
+101118,84,Female,23.7,No,No,Yes,Low,Yes,Post,Negative,0.42,No,Abnormal,129,234,No,0,Yes,19223
+101119,72,Female,27.4,No,Yes,No,Low,Yes,Pre,Negative,0.61,No,Normal,130,236,No,2,Not Applicable,64339
+101120,34,Female,19.0,No,No,No,Low,No,Post,Negative,3.05,No,Normal,175,251,No,0,Yes,126169
+101127,58,Female,26.4,No,No,No,Moderate,No,Pre,Negative,1.71,No,Normal,125,275,No,6,Yes,117156
+101134,71,Female,25.0,Yes,No,Yes,Moderate,No,Post,Negative,4.48,No,Abnormal,144,264,No,7,No,147422
+101135,23,Female,21.0,Yes,No,No,Low,No,Post,Negative,0.85,No,Normal,129,170,No,6,No,107942
+101154,81,Female,18.2,No,Yes,Yes,Low,No,Post,Negative,2.69,No,Normal,96,275,No,5,Yes,72277
+101156,22,Female,15.2,No,Yes,No,Moderate,No,Post,Negative,3.44,No,Abnormal,180,230,No,1,Yes,91176
+101163,28,Female,28.0,No,No,No,Moderate,No,Pre,Negative,2.95,No,Normal,143,164,No,5,Yes,120610
+101175,37,Female,29.2,No,Yes,No,High,No,Pre,Negative,1.63,No,Suspicious,115,212,No,3,Yes,78182
+101177,79,Female,27.1,Yes,No,Yes,High,No,Pre,Negative,3.48,Yes,Normal,174,206,No,6,Yes,97082
+101185,59,Female,32.8,Yes,No,No,Low,No,Post,Positive,3.45,No,Normal,152,167,No,0,Not Applicable,136767
+101194,60,Female,29.0,No,No,Yes,Low,No,Post,Negative,4.34,No,Suspicious,172,155,No,4,Not Applicable,23133
+101195,32,Female,20.9,No,No,No,Low,Yes,Pre,Negative,6.0,No,Normal,151,216,No,2,Not Applicable,96573
+101201,57,Female,29.1,No,No,No,Moderate,No,Post,Negative,4.21,No,Suspicious,119,289,No,4,Yes,22658
+101204,24,Female,26.4,No,No,No,Moderate,No,Post,Negative,1.03,No,Normal,108,248,No,3,Yes,62467
+101207,50,Female,21.6,No,No,No,Moderate,Yes,Post,Positive,2.45,No,Normal,167,165,No,2,Yes,72848
+101214,58,Female,32.0,No,No,Yes,Moderate,No,Post,Negative,2.92,No,Normal,90,271,No,5,Not Applicable,118235
+101215,50,Female,28.2,No,No,No,Moderate,Yes,Pre,Negative,0.68,No,Normal,97,229,No,0,Yes,84344
+101229,79,Male,27.0,No,No,No,Low,No,Post,Positive,0.7,No,Normal,97,274,No,6,No,87018
+101251,52,Male,26.7,No,No,No,Moderate,No,Post,Negative,0.6,Yes,Abnormal,174,222,No,2,No,71834
+101254,70,Female,28.6,No,No,Yes,Moderate,No,Post,Negative,3.29,No,Normal,137,184,No,6,Not Applicable,35581
+101265,51,Female,28.5,Yes,Yes,No,High,Yes,Pre,Negative,2.69,No,Normal,118,136,No,4,No,20159
+101266,21,Female,19.4,No,Yes,No,Moderate,No,Post,Negative,2.36,No,Normal,149,254,No,2,Not Applicable,131006
+101267,66,Female,24.3,No,No,No,Moderate,No,Post,Negative,0.68,No,Suspicious,171,178,Yes,3,No,118988
+101272,66,Female,25.2,No,Yes,No,Moderate,Yes,Pre,Negative,2.49,No,Normal,109,206,Yes,4,Yes,23187
+101278,20,Female,25.7,Yes,No,Yes,Moderate,No,Pre,Negative,4.76,Yes,Normal,109,193,No,6,No,98107
+101279,77,Female,24.7,Yes,No,No,Low,Yes,Post,Positive,2.64,No,Suspicious,94,267,No,6,Yes,15002
+101285,83,Female,30.9,Yes,No,No,Low,No,Post,Negative,0.42,No,Normal,175,158,No,2,Yes,102301
+101290,34,Female,29.2,No,No,No,Moderate,No,Post,Negative,2.99,No,Normal,148,140,No,0,No,131979
+101295,72,Female,27.9,No,No,No,Low,Yes,Pre,Positive,3.77,No,Normal,98,216,No,6,Yes,140044
+101297,46,Female,27.3,No,No,Yes,Moderate,No,Post,Negative,0.85,No,Normal,155,287,No,1,Yes,85463
+101300,22,Female,27.3,No,Yes,Yes,High,No,Post,Negative,1.46,Yes,Normal,111,146,No,3,Not Applicable,148526
+101309,34,Female,30.3,No,Yes,No,Low,No,Pre,Positive,0.94,Yes,Normal,107,259,No,2,No,104656
+101311,36,Female,22.1,No,Yes,Yes,Moderate,Yes,Post,Negative,1.85,No,Abnormal,131,133,No,1,Yes,44315
+101313,57,Female,25.7,No,No,No,Low,No,Post,Negative,2.5,No,Normal,127,292,No,6,Not Applicable,63512
+101315,79,Female,27.7,No,No,No,Moderate,No,Post,Negative,1.36,No,Suspicious,106,263,Yes,4,No,92585
+101322,83,Female,26.2,No,No,No,Moderate,No,Pre,Negative,4.72,Yes,Normal,116,277,No,2,Yes,118274
+101325,30,Female,32.9,No,No,Yes,Moderate,No,Pre,Positive,2.64,No,Abnormal,95,181,No,5,No,121647
+101327,52,Female,20.6,No,Yes,No,High,No,Pre,Negative,2.85,No,Normal,129,291,Yes,4,No,20524
+101342,52,Female,30.7,No,Yes,No,Low,No,Post,Negative,2.95,No,Normal,140,284,Yes,0,Yes,98920
+101347,57,Female,27.8,No,No,Yes,Low,No,Pre,Negative,4.91,No,Normal,110,155,No,5,Yes,60170
+101350,63,Male,35.5,Yes,No,No,Moderate,No,Pre,Negative,2.15,Yes,Suspicious,100,191,No,5,Yes,66329
+101354,28,Female,19.7,No,No,Yes,Moderate,No,Post,Negative,1.88,Yes,Normal,143,205,No,1,Yes,20301
+101356,51,Female,25.3,No,No,No,Moderate,No,Post,Negative,4.1,No,Normal,113,212,No,2,Yes,39491
+101361,81,Female,25.7,No,No,No,High,Yes,Post,Negative,0.1,No,Normal,125,141,Yes,2,Not Applicable,23770
+101363,23,Female,33.5,No,Yes,No,High,Yes,Pre,Positive,4.58,No,Normal,172,206,No,5,No,137152
+101364,25,Female,34.1,No,No,No,Low,No,Pre,Negative,3.06,Yes,Normal,170,221,No,6,No,69888
+101368,22,Male,28.0,No,Yes,No,Low,No,Post,Negative,0.47,No,Normal,155,262,No,1,No,47648
+101369,60,Female,24.1,No,No,No,Moderate,Yes,Post,Negative,3.78,Yes,Normal,162,215,Yes,2,Yes,145809
+101371,33,Male,35.2,No,No,No,Low,No,Pre,Negative,3.41,No,Normal,129,152,No,6,Yes,67132
+101372,31,Female,19.1,No,No,Yes,Low,No,Post,Negative,3.02,Yes,Normal,106,197,No,2,Yes,52674
+101384,70,Female,24.4,No,Yes,Yes,High,Yes,Pre,Negative,3.63,No,Normal,101,227,No,6,Yes,111766
+101385,63,Female,36.0,Yes,No,Yes,Moderate,Yes,Post,Positive,0.99,No,Abnormal,108,204,Yes,6,No,25691
+101391,22,Female,24.4,No,No,Yes,High,No,Pre,Negative,3.15,No,Normal,163,192,No,2,No,83595
+101396,82,Female,28.9,No,Yes,Yes,Moderate,No,Post,Negative,2.69,No,Normal,151,208,No,2,Not Applicable,26495
+101399,50,Female,22.9,Yes,Yes,Yes,Moderate,No,Post,Negative,2.97,No,Normal,172,171,Yes,6,No,41965
+101406,39,Female,25.1,No,No,No,High,No,Pre,Negative,4.48,No,Suspicious,161,177,No,1,Yes,123434
+101408,43,Female,32.0,No,Yes,No,High,No,Post,Negative,0.64,No,Normal,171,226,Yes,3,Not Applicable,43638
+101410,68,Female,31.1,No,No,Yes,Low,Yes,Post,Positive,3.84,No,Normal,101,224,No,7,Yes,83870
+101413,53,Female,20.6,No,Yes,No,Low,No,Pre,Negative,0.67,No,Normal,115,209,No,2,Not Applicable,110887
+101421,37,Male,30.2,No,No,No,High,No,Pre,Negative,2.16,Yes,Abnormal,112,217,No,4,No,39996
+101430,21,Female,30.0,No,No,Yes,Low,No,Post,Negative,2.47,Yes,Suspicious,137,218,No,5,No,70869
+101441,24,Female,29.3,No,Yes,No,Low,Yes,Post,Negative,0.51,No,Suspicious,113,145,No,7,Not Applicable,60191
+101446,64,Female,28.4,No,No,Yes,High,Yes,Pre,Negative,0.42,No,Abnormal,132,197,Yes,6,Not Applicable,17150
+101476,45,Male,33.3,Yes,Yes,No,High,No,Post,Negative,0.75,No,Suspicious,105,262,No,6,Yes,54005
+101478,20,Female,27.4,No,No,No,Low,No,Pre,Negative,0.96,No,Normal,99,138,No,7,Yes,41348
+101479,54,Female,28.2,No,Yes,Yes,Low,No,Pre,Negative,0.37,No,Suspicious,119,222,No,4,No,51573
+101498,64,Female,21.7,No,No,Yes,Moderate,No,Pre,Negative,4.7,No,Abnormal,162,233,No,5,Not Applicable,65730
+101506,66,Female,33.3,No,No,No,Moderate,No,Post,Negative,0.5,No,Normal,150,293,No,1,Yes,143538
+101511,49,Female,28.6,Yes,No,No,Moderate,Yes,Post,Negative,2.55,Yes,Normal,152,188,No,0,No,117460
+101515,66,Female,26.9,No,Yes,No,Low,No,Pre,Negative,2.67,No,Normal,151,170,No,3,No,45119
+101520,50,Female,28.5,No,Yes,No,High,No,Post,Negative,5.16,No,Normal,93,276,No,1,Yes,121318
+101524,81,Female,24.4,No,No,Yes,Moderate,No,Post,Negative,3.79,No,Suspicious,152,194,No,6,No,38975
+101526,82,Female,27.2,No,No,No,Low,No,Post,Negative,3.79,Yes,Normal,163,157,No,0,Yes,73311
+101527,52,Female,27.9,Yes,No,Yes,Moderate,Yes,Pre,Negative,1.18,Yes,Suspicious,146,147,No,2,Yes,70088
+101531,50,Female,21.6,No,No,No,Moderate,Yes,Post,Negative,2.78,Yes,Normal,95,184,Yes,7,No,89747
+101535,42,Female,23.9,No,No,No,Low,No,Pre,Negative,0.04,No,Normal,136,258,No,6,Yes,79705
+101539,84,Male,23.0,No,No,Yes,Low,No,Pre,Negative,1.37,Yes,Normal,109,154,No,3,Yes,76105
+101556,44,Female,25.4,No,Yes,No,Moderate,No,Post,Negative,0.98,Yes,Suspicious,156,146,Yes,4,Yes,60926
+101574,34,Female,23.4,No,No,No,Moderate,Yes,Post,Negative,2.33,No,Normal,94,192,No,4,Not Applicable,38871
+101577,38,Female,27.2,No,No,No,Moderate,No,Post,Negative,1.37,No,Normal,107,139,Yes,4,Yes,63164
+101579,71,Female,27.0,Yes,No,No,Low,No,Post,Negative,1.6,No,Normal,126,136,No,2,Yes,133357
+101582,47,Male,22.4,No,No,No,Low,No,Post,Positive,1.99,No,Normal,166,294,No,4,No,51256
+101584,27,Female,21.5,No,No,Yes,Low,Yes,Post,Negative,2.11,No,Normal,158,141,Yes,5,Yes,81452
+101585,35,Female,25.6,No,No,No,High,No,Post,Negative,1.17,No,Normal,166,274,No,4,No,66246
+101587,49,Female,26.7,No,No,Yes,High,No,Pre,Negative,2.03,No,Normal,129,155,No,7,No,93295
+101588,37,Female,22.8,No,No,Yes,High,No,Pre,Negative,5.04,No,Normal,134,241,Yes,0,No,105882
+101589,21,Female,28.1,No,No,No,High,No,Pre,Negative,0.6,No,Normal,151,251,No,5,Not Applicable,54499
+101602,55,Female,31.1,No,Yes,No,Low,No,Pre,Negative,5.67,No,Normal,129,208,No,6,Yes,77586
+101605,20,Female,27.4,No,No,No,Moderate,No,Pre,Negative,1.41,No,Normal,137,217,No,3,Not Applicable,78182
+101606,63,Female,23.1,No,No,Yes,High,No,Pre,Negative,2.03,Yes,Normal,130,278,No,0,Yes,37678
+101611,40,Female,21.1,No,Yes,No,Moderate,No,Post,Negative,2.72,No,Normal,131,161,No,3,No,125994
+101612,28,Female,32.0,Yes,No,Yes,Moderate,No,Post,Positive,2.01,No,Normal,152,182,Yes,1,Not Applicable,114114
+101614,28,Female,21.5,No,No,No,Low,Yes,Post,Negative,4.86,No,Suspicious,127,198,No,3,Not Applicable,146729
+101618,43,Female,24.4,No,Yes,Yes,High,No,Pre,Negative,4.81,Yes,Normal,134,210,Yes,6,Not Applicable,72199
+101620,45,Female,25.7,No,No,Yes,Moderate,No,Post,Negative,6.08,No,Normal,120,153,No,2,Not Applicable,88938
+101627,37,Female,26.2,No,Yes,No,Low,No,Pre,Positive,0.54,No,Abnormal,128,166,No,6,No,129452
+101642,29,Female,25.4,Yes,No,Yes,High,No,Pre,Negative,4.6,No,Abnormal,177,264,Yes,2,Not Applicable,41234
+101647,54,Female,36.6,No,Yes,No,Low,No,Pre,Negative,0.22,Yes,Abnormal,160,185,No,6,No,125875
+101652,60,Female,31.7,No,No,Yes,High,Yes,Post,Negative,1.78,No,Suspicious,168,269,No,4,Yes,118789
+101653,43,Female,27.8,No,No,No,Low,No,Post,Negative,4.6,No,Suspicious,126,288,No,6,No,139939
+101654,79,Female,30.8,No,No,No,High,No,Post,Negative,4.12,No,Normal,111,237,Yes,5,Yes,64389
+101655,65,Female,32.2,Yes,No,Yes,High,No,Post,Negative,0.71,No,Normal,157,203,No,7,Not Applicable,92611
+101670,24,Female,25.5,Yes,No,Yes,Low,No,Post,Negative,3.09,No,Normal,103,146,No,2,No,34907
+101673,51,Female,20.0,No,No,Yes,Moderate,No,Pre,Negative,5.17,No,Normal,118,291,No,1,Not Applicable,67175
+101676,69,Female,18.0,Yes,No,Yes,Moderate,No,Post,Positive,0.14,No,Normal,141,273,No,5,Yes,146069
+101679,22,Female,21.1,No,No,Yes,Low,No,Post,Negative,1.22,No,Normal,118,243,Yes,2,Yes,148076
+101681,63,Female,21.5,Yes,No,Yes,High,No,Post,Negative,1.81,No,Normal,122,254,No,7,No,52014
+101682,21,Female,23.9,Yes,Yes,No,High,No,Post,Negative,2.17,No,Normal,95,190,No,3,Yes,116700
+101686,41,Female,30.2,No,No,Yes,High,No,Post,Negative,0.29,No,Suspicious,164,214,No,4,No,66126
+101687,63,Female,33.0,No,Yes,Yes,Low,Yes,Pre,Negative,1.25,Yes,Normal,147,149,No,5,No,73477
+101697,31,Female,29.8,Yes,No,Yes,Moderate,Yes,Post,Negative,2.99,No,Normal,118,297,No,6,No,17112
+101705,42,Female,31.2,No,No,No,High,Yes,Pre,Negative,4.34,No,Abnormal,111,257,No,7,No,120315
+101706,24,Female,23.1,No,Yes,No,High,No,Post,Negative,3.15,No,Normal,164,215,Yes,4,Not Applicable,83163
+101711,51,Female,27.2,No,Yes,Yes,Moderate,No,Post,Negative,1.45,Yes,Normal,110,279,No,5,Not Applicable,87456
+101714,57,Female,27.6,No,No,No,Moderate,No,Post,Negative,4.01,No,Suspicious,148,288,Yes,5,Not Applicable,100771
+101717,42,Female,27.8,No,No,Yes,Low,Yes,Pre,Negative,2.94,No,Abnormal,108,299,No,5,Yes,113395
+101721,81,Female,34.2,Yes,No,No,Low,No,Post,Negative,3.95,No,Normal,90,270,No,4,No,58155
+101722,42,Female,29.7,No,No,No,Moderate,No,Pre,Negative,4.37,No,Normal,147,187,No,5,Yes,24125
+101723,45,Female,33.3,No,Yes,No,Low,No,Post,Negative,3.09,Yes,Abnormal,127,275,No,0,Yes,130571
+101729,34,Female,26.2,No,No,Yes,Low,No,Pre,Negative,3.75,No,Normal,114,218,No,7,Yes,146032
+101731,31,Female,27.7,No,No,No,High,Yes,Post,Positive,3.62,Yes,Normal,101,192,No,2,Not Applicable,131336
+101735,64,Female,26.4,No,Yes,Yes,Moderate,No,Pre,Positive,0.27,No,Normal,116,153,Yes,5,Yes,125030
+101743,34,Male,31.0,No,Yes,No,Moderate,Yes,Post,Negative,2.3,Yes,Normal,168,209,No,7,Yes,31715
+101744,40,Female,23.9,Yes,Yes,No,Low,No,Pre,Negative,3.99,Yes,Suspicious,116,281,No,0,Yes,42544
+101745,54,Female,24.8,No,No,No,Moderate,No,Post,Negative,3.17,No,Normal,135,278,Yes,7,Yes,60763
+101748,39,Female,28.7,No,No,No,Moderate,No,Post,Negative,3.02,No,Normal,92,232,No,6,No,66935
+101753,52,Female,30.4,No,No,No,Low,Yes,Pre,Positive,0.99,No,Normal,149,299,No,1,Yes,140175
+101756,84,Female,37.5,Yes,Yes,No,Moderate,No,Post,Negative,4.22,No,Abnormal,135,146,No,7,Yes,69384
+101757,73,Female,21.9,Yes,No,Yes,High,No,Pre,Negative,1.97,No,Normal,104,243,No,2,Yes,68013
+101763,32,Female,15.1,No,No,No,Moderate,No,Pre,Negative,1.79,No,Normal,98,290,Yes,7,No,23735
+101765,40,Female,25.4,Yes,Yes,No,Moderate,Yes,Post,Negative,1.39,No,Normal,137,241,No,7,Not Applicable,66855
+101771,32,Female,33.8,Yes,No,No,Moderate,No,Post,Negative,3.03,No,Normal,161,291,No,7,No,143599
+101777,25,Female,24.3,No,No,No,Moderate,No,Post,Positive,2.24,No,Normal,110,245,No,5,Yes,61329
+101778,51,Female,26.2,No,Yes,No,Low,No,Post,Negative,3.68,Yes,Suspicious,107,202,No,5,Yes,144960
+101795,81,Female,32.0,No,No,No,High,Yes,Post,Negative,5.66,Yes,Suspicious,165,221,No,1,Yes,77751
+101796,26,Male,25.5,No,No,No,Low,No,Post,Negative,2.1,Yes,Normal,135,295,No,3,Not Applicable,143619
+101798,23,Female,23.3,No,No,Yes,High,Yes,Pre,Negative,3.33,Yes,Suspicious,168,221,Yes,2,Yes,48845
+101801,36,Female,22.5,No,No,No,Low,Yes,Post,Negative,1.87,Yes,Suspicious,175,200,No,1,Not Applicable,129205
+101802,71,Female,24.0,No,No,Yes,Low,No,Pre,Negative,4.15,No,Normal,109,194,No,7,No,47501
+101812,33,Female,29.3,Yes,No,No,High,No,Pre,Negative,1.34,No,Normal,166,296,No,4,No,22764
+101822,24,Female,22.2,No,No,Yes,Moderate,No,Post,Positive,1.52,No,Normal,164,151,No,5,Yes,110306
+101833,71,Female,17.5,No,No,Yes,Low,No,Post,Negative,0.27,Yes,Suspicious,161,244,No,6,Not Applicable,46966
+101860,27,Female,38.7,No,No,Yes,Low,No,Post,Negative,4.15,Yes,Normal,144,181,No,5,Not Applicable,34388
+101862,68,Female,25.1,No,No,No,Moderate,No,Pre,Negative,5.41,Yes,Abnormal,97,236,No,4,No,57836
+101864,79,Female,28.6,Yes,No,No,Moderate,No,Post,Negative,6.73,No,Normal,144,260,No,5,Not Applicable,127715
+101874,43,Female,22.7,Yes,No,Yes,Low,No,Post,Negative,1.73,No,Abnormal,145,206,No,2,Not Applicable,148207
+101877,39,Female,30.7,Yes,Yes,No,Low,No,Post,Negative,0.53,No,Normal,117,140,No,5,Yes,36305
+101882,71,Female,26.1,Yes,No,No,Moderate,No,Pre,Negative,2.33,No,Normal,152,157,No,0,Yes,96993
+101885,47,Female,27.7,Yes,No,No,Moderate,No,Pre,Negative,2.33,No,Suspicious,165,191,Yes,0,Not Applicable,148505
+101888,24,Female,28.1,No,No,No,Moderate,No,Post,Negative,4.89,No,Normal,120,234,No,2,No,138336
+101890,27,Female,24.9,Yes,No,No,Moderate,No,Pre,Negative,5.35,No,Normal,150,154,No,4,Not Applicable,92062
+101898,55,Female,28.3,Yes,No,Yes,Moderate,No,Post,Negative,0.02,No,Suspicious,139,217,Yes,7,Not Applicable,147561
+101899,60,Female,36.1,No,No,Yes,Low,No,Post,Negative,1.81,No,Normal,138,256,No,7,Yes,58568
+101901,29,Male,25.8,No,Yes,No,High,Yes,Post,Negative,3.46,Yes,Normal,125,270,No,0,No,84254
+101904,31,Female,30.9,Yes,Yes,Yes,Low,No,Pre,Negative,1.18,No,Normal,123,187,No,2,Not Applicable,21611
+101907,72,Female,33.1,Yes,No,Yes,Low,No,Post,Positive,2.45,No,Normal,128,226,Yes,4,Yes,114379
+101920,78,Female,32.5,No,No,No,Moderate,Yes,Pre,Positive,1.98,Yes,Normal,133,147,No,1,Yes,137429
+101921,41,Female,29.2,No,No,Yes,High,No,Pre,Negative,2.36,No,Normal,103,145,No,3,Yes,49508
+101929,58,Female,23.7,No,Yes,No,Moderate,No,Pre,Negative,2.29,No,Suspicious,149,158,No,6,Yes,108164
+101931,66,Female,31.4,No,No,No,Low,No,Post,Negative,1.43,Yes,Abnormal,178,206,No,7,No,113427
+101934,32,Female,35.7,Yes,Yes,No,Moderate,No,Post,Positive,3.14,No,Normal,159,144,No,0,Yes,44589
+101935,40,Female,22.9,No,Yes,No,Low,No,Post,Negative,0.35,No,Suspicious,106,293,No,2,Not Applicable,120976
+101936,27,Female,28.4,No,Yes,No,Moderate,No,Pre,Negative,2.69,No,Suspicious,178,142,No,7,Yes,49845
+101940,41,Female,22.8,Yes,No,No,Moderate,No,Post,Negative,0.23,No,Suspicious,94,251,No,5,No,38348
+101941,41,Female,35.7,No,No,No,Moderate,Yes,Post,Negative,3.95,No,Suspicious,154,205,No,3,Yes,140387
+101949,42,Female,25.3,No,No,No,Low,No,Pre,Negative,2.31,No,Suspicious,120,291,No,1,Yes,56519
+101956,22,Female,16.7,No,No,No,High,No,Post,Positive,1.2,Yes,Normal,99,180,No,0,Not Applicable,96784
+101965,77,Female,26.3,No,No,No,Low,No,Post,Negative,2.73,No,Normal,146,279,No,2,Yes,56504
+101966,35,Female,22.7,No,No,No,Low,No,Post,Positive,4.34,No,Suspicious,153,281,No,1,No,19153
+101969,22,Female,30.5,No,No,No,Moderate,No,Pre,Negative,1.52,No,Normal,126,214,Yes,0,Yes,89107
+101980,55,Female,31.2,No,Yes,No,High,No,Post,Positive,3.25,No,Normal,109,211,No,6,No,50567
+101982,73,Female,25.9,No,No,Yes,Moderate,No,Post,Negative,1.92,No,Abnormal,91,277,No,1,Not Applicable,147221
+101988,35,Female,21.3,No,Yes,No,High,No,Pre,Positive,3.09,No,Abnormal,90,166,No,5,Not Applicable,109074
+101989,75,Female,31.1,Yes,Yes,No,Moderate,Yes,Post,Negative,2.96,No,Suspicious,124,263,No,7,No,98610
+101998,73,Male,21.4,No,Yes,Yes,Moderate,No,Post,Negative,2.68,No,Normal,142,292,No,0,Yes,40364
+102005,64,Male,31.1,No,No,No,Moderate,Yes,Pre,Negative,4.99,Yes,Abnormal,128,271,No,4,No,49380
+102019,79,Female,26.4,No,No,Yes,Moderate,Yes,Post,Negative,2.41,No,Suspicious,174,181,No,5,No,53037
+102025,43,Female,20.3,No,No,No,Moderate,No,Post,Negative,2.01,No,Normal,136,236,No,0,Not Applicable,89585
+102037,66,Female,19.9,No,No,No,Moderate,No,Pre,Negative,2.74,No,Normal,136,182,Yes,5,Yes,53284
+102039,64,Female,27.8,No,No,No,Moderate,No,Pre,Negative,1.52,No,Normal,180,192,No,6,Yes,76964
+102040,52,Female,29.3,Yes,No,Yes,Low,No,Post,Positive,3.22,No,Normal,161,186,No,7,No,53461
+102041,36,Female,27.3,No,No,No,Low,No,Pre,Negative,0.53,No,Normal,178,249,No,7,Yes,80581
+102042,23,Female,28.9,No,No,Yes,Moderate,No,Pre,Positive,1.5,No,Normal,135,181,Yes,1,Not Applicable,25126
+102043,39,Male,29.1,No,Yes,Yes,Moderate,No,Post,Negative,0.85,No,Normal,157,236,No,3,Not Applicable,53492
+102047,28,Female,26.6,Yes,No,Yes,Low,No,Pre,Negative,2.56,No,Normal,120,299,No,7,Yes,135676
+102049,80,Female,30.7,No,No,No,Moderate,No,Post,Negative,2.41,No,Normal,103,262,Yes,0,Yes,72969
+102051,69,Female,29.4,No,Yes,No,Moderate,No,Pre,Negative,3.51,No,Normal,137,170,No,2,No,117347
+102054,38,Female,28.8,Yes,No,No,High,Yes,Pre,Negative,4.75,No,Normal,151,278,No,1,No,21951
+102064,24,Male,26.0,No,No,No,High,No,Post,Negative,2.36,No,Normal,102,202,No,6,No,108965
+102067,54,Female,31.1,No,No,No,Low,No,Pre,Negative,1.94,No,Normal,120,274,No,6,Yes,78776
+102069,43,Male,28.3,No,No,No,Moderate,No,Post,Negative,0.47,No,Normal,157,184,Yes,7,Yes,15750
+102070,76,Female,29.9,Yes,Yes,Yes,Low,No,Post,Negative,2.91,Yes,Normal,93,280,No,0,Yes,123863
+102082,49,Female,30.8,Yes,No,No,Low,No,Post,Negative,0.03,No,Suspicious,178,288,No,4,Yes,30386
+102085,74,Female,24.3,Yes,No,No,High,No,Pre,Negative,2.71,No,Abnormal,154,204,No,3,Not Applicable,27131
+102088,35,Female,18.7,Yes,No,No,Low,No,Pre,Negative,3.1,Yes,Suspicious,104,274,No,4,Not Applicable,57797
+102099,51,Female,33.6,No,No,No,High,No,Post,Negative,2.19,No,Normal,161,193,No,7,Not Applicable,89560
+102104,61,Female,32.8,No,No,Yes,Low,No,Pre,Negative,5.24,No,Normal,98,203,Yes,2,Not Applicable,65064
+102111,22,Male,23.2,No,No,No,High,No,Post,Negative,5.49,No,Normal,159,131,No,1,Yes,143863
+102117,60,Male,28.3,No,Yes,No,High,No,Post,Negative,1.26,No,Normal,137,156,No,1,Yes,60357
+102118,52,Female,28.4,No,Yes,No,High,Yes,Pre,Positive,2.23,No,Suspicious,126,158,No,3,Yes,49492
+102119,69,Female,36.0,No,Yes,Yes,High,No,Post,Negative,6.62,Yes,Normal,168,144,No,6,No,24125
+102122,80,Female,21.7,No,No,No,Moderate,No,Pre,Negative,5.52,No,Suspicious,132,236,Yes,4,Yes,96465
+102127,60,Female,22.6,No,No,No,High,No,Post,Positive,0.19,No,Normal,132,189,Yes,0,No,70255
+102131,84,Female,31.5,No,No,No,Moderate,No,Post,Negative,0.18,Yes,Abnormal,136,189,No,6,No,44910
+102133,21,Female,29.0,Yes,No,No,High,Yes,Post,Negative,0.22,No,Suspicious,114,148,No,6,Not Applicable,42423
+102134,41,Female,34.9,Yes,No,Yes,Moderate,No,Pre,Negative,3.11,No,Normal,125,240,No,2,Yes,141337
+102138,58,Female,28.5,No,Yes,No,Moderate,No,Post,Negative,2.09,No,Normal,157,257,No,1,No,31983
+102141,79,Female,21.8,No,No,No,Moderate,No,Pre,Positive,3.34,No,Normal,175,257,No,2,Yes,86974
+102150,40,Female,33.6,No,No,No,High,Yes,Pre,Negative,5.0,No,Normal,124,230,No,3,Yes,26773
+102167,71,Female,27.1,Yes,No,No,Low,No,Pre,Negative,4.02,No,Abnormal,120,291,No,1,Yes,94758
+102172,70,Female,26.7,No,No,Yes,Low,No,Pre,Negative,4.28,No,Normal,150,273,No,4,No,116750
+102178,55,Female,21.1,No,No,Yes,Moderate,No,Post,Negative,2.03,No,Suspicious,96,137,No,6,Not Applicable,74763
+102179,74,Female,37.1,No,No,No,Low,No,Pre,Negative,4.75,No,Normal,143,139,No,6,Yes,111075
+102183,67,Male,26.2,No,No,No,High,No,Pre,Negative,3.23,No,Suspicious,136,216,No,1,Not Applicable,53520
+102187,21,Female,25.2,Yes,Yes,No,Low,No,Post,Negative,1.96,No,Suspicious,175,155,Yes,4,Yes,72040
+102188,26,Male,23.4,No,No,No,High,No,Post,Negative,1.92,No,Normal,98,139,No,0,No,125252
+102190,22,Female,22.4,Yes,Yes,No,Moderate,No,Pre,Negative,4.18,No,Suspicious,98,184,No,0,Yes,118885
+102191,46,Female,20.5,Yes,No,Yes,High,No,Pre,Negative,0.09,Yes,Normal,104,195,Yes,6,No,126829
+102192,59,Male,28.2,No,No,Yes,High,No,Post,Negative,0.94,Yes,Normal,99,196,No,2,Yes,126550
+102199,38,Female,29.0,Yes,No,Yes,Low,No,Pre,Positive,3.53,Yes,Normal,115,210,No,4,Yes,26734
+102200,51,Female,30.1,Yes,No,Yes,High,No,Pre,Negative,3.83,Yes,Normal,180,285,No,0,Yes,143557
+102209,49,Female,30.1,No,No,No,Moderate,No,Pre,Negative,1.89,Yes,Normal,178,274,No,6,Yes,137636
+102226,25,Female,19.9,No,No,Yes,High,No,Post,Positive,1.34,No,Normal,160,203,No,6,Yes,38404
+102229,30,Female,24.9,No,Yes,Yes,Low,Yes,Post,Negative,4.77,No,Normal,99,196,No,6,Yes,88280
+102232,49,Female,26.3,No,No,Yes,Low,No,Post,Negative,7.7,No,Normal,166,139,No,0,No,40862
+102237,54,Female,31.5,No,No,Yes,Moderate,No,Post,Negative,2.12,Yes,Normal,124,220,No,3,Not Applicable,33385
+102242,66,Female,24.7,No,Yes,Yes,Moderate,No,Pre,Negative,0.53,No,Suspicious,131,230,No,1,Not Applicable,104191
+102247,41,Female,26.4,No,No,Yes,Moderate,No,Pre,Negative,4.39,Yes,Normal,149,235,No,4,Yes,62617
+102253,35,Female,32.7,No,No,No,High,Yes,Pre,Negative,4.83,No,Suspicious,121,218,No,3,Yes,33782
+102256,47,Female,22.5,Yes,No,No,High,No,Post,Negative,5.84,No,Abnormal,125,217,Yes,5,Yes,31368
+102260,20,Female,24.7,No,Yes,Yes,Moderate,Yes,Post,Negative,0.82,No,Normal,159,237,No,5,Yes,42392
+102262,23,Female,22.0,No,Yes,No,Moderate,No,Post,Negative,5.3,Yes,Normal,157,141,No,3,Not Applicable,44129
+102271,72,Female,28.3,No,No,No,Moderate,Yes,Pre,Negative,3.56,No,Normal,121,149,Yes,7,Yes,61295
+102278,42,Female,20.5,Yes,No,No,High,No,Post,Positive,0.37,No,Normal,147,250,No,5,No,103908
+102280,65,Female,23.8,Yes,No,No,High,No,Pre,Negative,2.55,Yes,Suspicious,175,137,No,3,Yes,39621
+102281,57,Female,31.7,No,No,No,Moderate,Yes,Post,Negative,1.52,No,Normal,159,142,No,4,No,50899
+102285,38,Female,26.1,No,Yes,Yes,Moderate,No,Post,Positive,1.34,Yes,Normal,91,175,No,7,Yes,42297
+102287,44,Female,27.1,Yes,No,No,Moderate,No,Pre,Negative,1.22,No,Normal,124,259,No,3,No,124785
+102297,47,Female,34.0,Yes,No,No,Moderate,Yes,Pre,Negative,3.31,No,Suspicious,120,207,No,4,Not Applicable,52035
+102298,64,Female,25.6,No,Yes,No,Moderate,Yes,Post,Negative,2.87,No,Suspicious,136,157,No,7,Yes,36102
+102308,49,Male,28.1,No,No,No,High,No,Post,Positive,0.86,No,Normal,101,150,No,2,Not Applicable,98058
+102310,83,Female,34.1,No,No,No,High,Yes,Post,Negative,1.02,No,Suspicious,173,221,No,4,Yes,60053
+102311,52,Female,31.0,No,Yes,No,Low,Yes,Pre,Negative,1.62,No,Normal,92,288,No,6,Yes,94028
+102315,78,Female,27.4,No,No,Yes,Moderate,Yes,Pre,Negative,2.15,No,Normal,94,279,No,1,No,78099
+102317,27,Male,29.5,No,No,No,Moderate,No,Post,Negative,4.56,No,Abnormal,154,130,No,1,Yes,60850
+102339,27,Female,30.8,No,Yes,No,Moderate,No,Post,Negative,3.23,No,Normal,164,155,No,4,Yes,26676
+102352,70,Female,21.2,Yes,No,Yes,Moderate,Yes,Post,Negative,2.66,Yes,Abnormal,104,134,No,0,Yes,79156
+102355,48,Female,19.7,No,No,No,High,No,Post,Negative,4.59,No,Normal,101,289,No,3,Yes,21870
+102362,64,Female,36.5,No,Yes,No,Moderate,No,Post,Negative,4.54,No,Suspicious,119,187,No,6,No,53811
+102368,44,Female,28.2,No,No,Yes,Low,No,Pre,Negative,1.08,No,Normal,169,247,No,3,Not Applicable,81171
+102369,36,Female,32.6,Yes,No,No,Low,No,Pre,Negative,2.05,No,Normal,96,239,No,3,No,66167
+102371,31,Female,26.2,Yes,No,Yes,Moderate,No,Pre,Positive,3.25,No,Normal,103,149,No,4,Yes,71677
+102375,84,Female,31.9,Yes,Yes,No,High,Yes,Post,Negative,3.5,No,Normal,124,169,No,4,No,45649
+102381,75,Female,27.7,Yes,No,No,High,No,Pre,Positive,5.66,No,Abnormal,167,284,Yes,5,Not Applicable,21900
+102391,58,Female,31.5,No,No,Yes,Low,No,Pre,Negative,3.1,No,Normal,103,289,No,4,Yes,62326
+102400,36,Female,32.0,No,No,No,Low,Yes,Pre,Negative,4.32,Yes,Normal,102,209,No,2,No,74959
+102406,60,Male,24.1,No,No,No,Low,No,Post,Negative,1.86,No,Normal,157,205,No,2,Yes,71092
+102411,38,Female,26.5,Yes,No,Yes,High,Yes,Post,Negative,4.68,Yes,Normal,102,256,No,6,No,135161
+102415,20,Female,22.2,No,No,Yes,Low,No,Pre,Negative,5.44,Yes,Abnormal,107,246,No,2,Not Applicable,48867
+102418,80,Female,25.9,No,No,No,High,No,Post,Negative,2.59,No,Normal,95,178,Yes,5,Yes,25401
+102429,66,Male,19.4,No,No,No,Low,Yes,Pre,Negative,4.69,No,Suspicious,99,134,No,2,Yes,117922
+102430,37,Female,30.3,Yes,No,Yes,High,Yes,Pre,Negative,4.59,Yes,Normal,178,148,Yes,3,Yes,43784
+102431,52,Female,20.9,No,No,No,High,No,Post,Positive,1.88,No,Normal,91,299,No,4,Yes,90095
+102436,34,Female,21.9,No,No,No,Moderate,No,Post,Positive,2.75,No,Normal,168,139,No,0,Not Applicable,43910
+102442,70,Female,22.6,Yes,No,No,Moderate,No,Post,Negative,3.31,No,Normal,162,217,Yes,1,Yes,149613
+102445,70,Female,25.8,No,No,Yes,Moderate,Yes,Pre,Negative,1.63,No,Normal,96,248,No,3,Not Applicable,140039
+102455,21,Female,34.1,No,No,No,Low,No,Post,Negative,3.69,No,Normal,127,192,No,6,No,119169
+102459,84,Female,30.5,No,Yes,No,Low,No,Post,Negative,0.37,No,Normal,151,254,No,3,No,97212
+102461,64,Female,24.1,Yes,No,No,Moderate,No,Pre,Negative,2.56,No,Normal,116,216,No,2,Yes,16609
+102466,43,Male,27.8,No,Yes,Yes,Moderate,No,Post,Negative,2.39,Yes,Abnormal,94,243,No,7,Not Applicable,49688
+102474,72,Female,23.2,No,No,Yes,Moderate,No,Post,Negative,2.93,No,Normal,99,207,No,4,No,111676
+102478,47,Female,24.5,No,Yes,Yes,Low,Yes,Pre,Positive,3.28,No,Normal,94,218,No,3,No,25285
+102481,82,Female,18.8,No,No,Yes,Low,No,Pre,Negative,1.68,Yes,Normal,174,208,No,0,Yes,148764
+102486,52,Male,23.9,No,Yes,Yes,Moderate,No,Pre,Negative,1.93,No,Normal,134,237,No,2,Yes,125235
+102492,56,Female,24.1,No,Yes,No,Moderate,No,Pre,Negative,2.07,No,Normal,152,224,No,2,No,149743
+102501,48,Male,23.7,No,No,No,Moderate,No,Pre,Negative,3.05,No,Normal,141,150,No,0,No,71973
+102511,53,Female,25.9,No,No,No,Moderate,No,Pre,Negative,3.39,No,Abnormal,130,252,No,2,Yes,142549
