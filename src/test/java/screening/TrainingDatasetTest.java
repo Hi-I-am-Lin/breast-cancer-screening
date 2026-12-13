@@ -209,7 +209,7 @@ public class TrainingDatasetTest {
         List<PatientRecord> constantAgeRecords = createConstantAgeRecords();
         TrainingDataset dsConst = trainDataset(
                 "constant-age-model.dat", "constant-age-training.csv", constantAgeRecords);
-        PatientRecord patientConst = buildRecord("104005", "22.0", "50", "No");
+        PatientRecord patientConst = buildRecord("150001", "22.0", "50", "No");
 
         SimilarCaseResult result = dsConst.findSimilarCases(
                 patientConst, List.of(BMI_FEATURE, AGE_FEATURE));
@@ -220,6 +220,19 @@ public class TrainingDatasetTest {
             assertEquals(EXPECTED_CONSTANT_AGE_SCORES.get(i),
                     result.cases.get(i).differenceScore, TOLERANCE);
         }
+    }
+
+    @Test
+    void findSimilarCasesRejectsSelectedRecordMissingDefaultFeature() throws IOException {
+        // 100011 has no BMI, so the default comparison feature cannot be used.
+        TrainingDataset dsSim = trainDataset(
+                "similar-model.dat", "similar-training.csv", createToyRecords());
+        PatientRecord patient100011 = buildRecord("100011", "", "49", "No");
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> dsSim.findSimilarCases(patient100011, List.of()));
+
+        assertTrue(exception.getMessage().contains(BMI_FEATURE), exception.getMessage());
     }
 
     private static int numberOfDistinctIndices(List<Integer> indices) {
@@ -329,8 +342,11 @@ public class TrainingDatasetTest {
                 FAMILY_HISTORY_FEATURE, List.of("No", "Yes"));
         Map<String, Map<String, Integer>> encodingRules = Map.of(
                 FAMILY_HISTORY_FEATURE, Map.of("No", 0, "Yes", 1));
-        return new DatasetSchema(featureOrder, featureTypes, Map.of(), categoryOrder, encodingRules,
-                "Patient_ID", "Cancer", Map.of(
+        Map<String, double[]> numericalBounds = Map.of(
+                BMI_FEATURE, new double[] {10.0, 80.0},
+                AGE_FEATURE, new double[] {0.0, 120.0});
+        return new DatasetSchema(featureOrder, featureTypes, numericalBounds, categoryOrder,
+                encodingRules, "Patient_ID", "Cancer", Map.of(
                         "0", OutcomeLabel.CANCER_NEGATIVE,
                         "1", OutcomeLabel.CANCER_POSITIVE));
     }
