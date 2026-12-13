@@ -45,6 +45,14 @@
     </dependencies>
 
     <build>
+        <!-- The repository keeps the classifier in code/ and the tests in tests/ at the top level -->
+        <sourceDirectory>code/java</sourceDirectory>
+        <testSourceDirectory>tests/java</testSourceDirectory>
+        <resources>
+            <resource>
+                <directory>code/resources</directory>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

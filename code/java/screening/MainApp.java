@@ -30,7 +30,7 @@ public class MainApp extends Application {
         // Apple-style base theme for all controls (AtlantaFX Cupertino Light); styles.css adds the glass look.
         Application.setUserAgentStylesheet(new CupertinoLight().getUserAgentStylesheet());
 
-        // Load the window content from main-view.fxml (src/main/resources/screening/)
+        // Load the window content from main-view.fxml (code/resources/screening/)
         FXMLLoader loader = new FXMLLoader(MainApp.class.getResource("main-view.fxml"));
         Parent root = loader.load();
 

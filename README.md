@@ -96,9 +96,10 @@ also needs the `Cancer` column. Missing values are allowed and are replaced by t
 ## Project structure
 
 The application follows the Model–View–Controller design of the system specification.
+The classifier and application code are in `code/`, and the tests are in `tests/`.
 
 ```
-src/main/java/screening/
+code/java/screening/
 ├── MainApp.java                 entry point; dataset schema; connects View, Controller and Model
 ├── ApplicationView.java         View: main window, form, tables, messages
 ├── ApplicationController.java   Controller: passes each request to the Model and the result back
@@ -110,10 +111,16 @@ src/main/java/screening/
 ├── PredictionResult.java        Model: a classification result or an error message
 └── DatasetSchema, CheckedFeature, SimilarCase, SimilarCaseResult, Split,
     OutcomeLabel, FeatureType    data types
-src/main/resources/screening/
+code/resources/screening/
 ├── main-view.fxml               window layout
 └── styles.css                   appearance
-src/test/java/screening/         tests and the dataset-splitting tool
+tests/java/screening/
+├── DecisionTreeTest.java        unit tests DT-1 to DT-5
+├── PatientRecordTest.java       unit tests PA-1 and PA-2
+├── RandomForestTest.java        unit tests RF-1 and RF-2
+├── TrainingDatasetTest.java     unit tests TR-1 to TR-3
+├── AcceptanceTest.java          acceptance tests UR-N1 to UR-N3
+└── DatasetSplitter.java         tool that splits the dataset into train.csv and test.csv
 ```
 
 ## Libraries
