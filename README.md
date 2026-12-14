@@ -1,5 +1,7 @@
 # Breast Cancer Screening and Clinical Review Support System
 
+**Team #10**
+
 A standalone Java desktop application that helps healthcare staff review patient records.
 It trains a random forest of 99 decision trees on past patient records with known outcomes and
 then, for a new patient record:
